@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141B2D" />
+
+  <!-- =========================================================
+       QUICK SETUP — UPDATE THESE PLACEHOLDERS BEFORE LAUNCH:
+       1. WHATSAPP_NUMBER     -> Edit the constant right below
+       2. YOUR_META_PIXEL_ID  -> Uncomment Meta Pixel block below
+       (Brand name is set to "Joh Solutions" to match profile.png)
+       ========================================================= -->
+
+  <title>Website Design &amp; Meta Ads for Kerala Businesses | Joh Solutions</title>
+  <meta
+    name="description"
+    content="Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും. Kerala-യിലെ small businesses-ന് അനുയോജ്യമായ professional website design, Facebook & Instagram ads — Joh Solutions."
+  />
+
+  <!-- Profile Favicon & Touch Icon -->
+  <link rel="icon" type="image/png" href="profile.png" />
+  <link rel="apple-touch-icon" href="profile.png" />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ml_IN" />
+  <meta property="og:site_name" content="Joh Solutions" />
+  <meta property="og:title" content="Website Design + Meta Ads | Joh Solutions" />
+  <meta
+    property="og:description"
+    content="2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന് website ഉം advertising-ഉം ഇല്ലേ? Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും."
+  />
+  <meta property="og:image" content="profile.png" />
+  <!-- Optional: replace og:url & og:image with full https:// URLs once deployed
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <meta property="og:image" content="https://yourdomain.com/profile.png" />
+  -->
+
+  <!-- Google Fonts: Baloo Chettan 2 (weights 700 & 800 for Malayalam + English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =========================================================
+       WHATSAPP CONFIG (SINGLE SOURCE OF TRUTH)
+       ========================================================= -->
+  <script>
+    // PLACEHOLDER: Replace with your WhatsApp number (country code + 10 digits, e.g. '919876543210')
+    const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+    const WHATSAPP_MESSAGE = 'Hi, I want a website and Meta Ads';
+
+    // Progressive enhancement flag for scroll reveal animations
+    document.documentElement.classList.add('js');
+  </script>
+
+  <!-- =========================================================
+       META PIXEL BASE CODE (PLACEHOLDER)
+       Uncomment this block and replace YOUR_META_PIXEL_ID with
+       your actual Meta Pixel ID. WhatsApp clicks automatically
+       fire fbq('track', 'Contact') once this is enabled.
+       =========================================================
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_META_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img
+      height="1"
+      width="1"
+      style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_META_PIXEL_ID&ev=PageView&noscript=1"
+      alt=""
+    />
+  </noscript>
+       ========================================================= -->
+
+  <style>
+    :root {
+      /* Reference Color Palette */
+      --ink-navy: #141B2D;
+      --ink-navy-deep: #0C111E;
+      --ink-navy-card: #1A2338;
+      --ink-navy-elevated: #212C46;
+      --pearl-white: #F4F1EA;
+      --pearl-muted: rgba(244, 241, 234, 0.74);
+      --pearl-subtle: rgba(244, 241, 234, 0.54);
+      --pearl-border: rgba(244, 241, 234, 0.13);
+      --pearl-border-hover: rgba(244, 241, 234, 0.28);
+      --electric-coral: #FF5A4E;
+      --electric-coral-deep: #E8463A;
+      --electric-coral-glow: rgba(255, 90, 78, 0.34);
+      --electric-coral-soft: rgba(255, 90, 78, 0.14);
+
+      /* WhatsApp CTA Color (follows reference Electric Coral; swap to #25D366 if you prefer green) */
+      --cta-bg: var(--electric-coral);
+      --cta-bg-hover: #FF6E63;
+      --cta-text: var(--pearl-white);
+
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --max-width: 1000px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ink-navy-deep);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Baloo Chettan 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: var(--pearl-white);
+      background:
+        radial-gradient(120% 70% at 80% 10%, rgba(255, 90, 78, 0.12) 0%, rgba(20, 27, 45, 0) 55%),
+        linear-gradient(180deg, var(--ink-navy) 0%, #101626 48%, var(--ink-navy-deep) 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+    }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    /* Subtle starlight / ambient depth inspired by the reference hero */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(244, 241, 234, 0.24) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 42% 14%, rgba(244, 241, 234, 0.18) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 78% 18%, rgba(244, 241, 234, 0.22) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 42%, rgba(244, 241, 234, 0.16) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 26% 64%, rgba(244, 241, 234, 0.14) 50%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    .ambient-backdrop::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 260px;
+      right: -120px;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 90, 78, 0.2) 0%, rgba(255, 90, 78, 0) 70%);
+      filter: blur(48px);
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--electric-coral);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================
+       MINIMAL HEADER (Tidewell-inspired top bar)
+       ========================================================= */
+    .site-header {
+      padding: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--pearl-white);
+      border: 2px solid rgba(255, 90, 78, 0.55);
+      box-shadow: 0 0 0 3px rgba(255, 90, 78, 0.14), 0 8px 20px rgba(8, 12, 22, 0.45);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brand:hover .brand-avatar {
+      transform: scale(1.04);
+      border-color: var(--electric-coral);
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--pearl-white);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pearl-subtle);
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--pearl-muted);
+    }
+
+    .header-nav a {
+      transition: color 0.2s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--pearl-white);
+    }
+
+    /* Pearl White header pill button matching the reference top-right CTA */
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--pearl-white);
+      color: var(--ink-navy);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.1;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(12, 17, 30, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .header-cta:hover {
+      transform: translateY(-1px);
+      background-color: #FFFFFF;
+    }
+
+    .header-cta svg {
+      width: 15px;
+      height: 15px;
+      color: var(--electric-coral);
+    }
+
+    /* =========================================================
+       SHARED SECTION HEADERS & BUTTONS
+       ========================================================= */
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--electric-coral);
+      margin-bottom: 6px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--electric-coral);
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 5.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--pearl-white);
+      letter-spacing: -0.01em;
+    }
+
+    /* Primary WhatsApp CTA Button (Electric Coral pill from reference) */
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      width: 100%;
+      max-width: 360px;
+      min-height: 58px;
+      padding: 15px 26px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--cta-bg) 0%, var(--electric-coral-deep) 100%);
+      color: var(--cta-text);
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      box-shadow: 0 12px 30px var(--electric-coral-glow), inset 0 1px 0 rgba(244, 241, 234, 0.28);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wa-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 90, 78, 0.44), inset 0 1px 0 rgba(244, 241, 234, 0.36);
+    }
+
+    .wa-btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .wa-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Secondary outline button (Tidewell-style secondary action) */
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 241, 234, 0.04);
+      border: 1px solid var(--pearl-border-hover);
+      color: var(--pearl-white);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(244, 241, 234, 0.1);
+      border-color: rgba(244, 241, 234, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       1. HERO SECTION (Tidewell-inspired frame + coral horizon glow)
+       ========================================================= */
+    .hero-section {
+      padding: 16px 0 36px;
+    }
+
+    .hero-frame {
+      position: relative;
+      border-radius: 28px;
+      background:
+        radial-gradient(85% 65% at 84% 88%, rgba(255, 90, 78, 0.26) 0%, rgba(255, 90, 78, 0.06) 45%, rgba(20, 27, 45, 0) 76%),
+        linear-gradient(155deg, rgba(26, 35, 56, 0.92) 0%, rgba(16, 22, 38, 0.96) 58%, rgba(12, 17, 30, 0.98) 100%);
+      border: 1px solid var(--pearl-border);
+      padding: 32px 22px 34px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(6, 9, 18, 0.55);
+    }
+
+    /* Warm coral horizon gleam along the bottom of the hero card */
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 90, 78, 0.85) 55%, rgba(244, 241, 234, 0.55) 75%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 17, 30, 0.72);
+      border: 1px solid var(--pearl-border);
+      color: var(--pearl-white);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--electric-coral);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 6.4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--pearl-white);
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-title .highlight {
+      color: var(--electric-coral);
+      text-shadow: 0 0 28px rgba(255, 90, 78, 0.28);
+    }
+
+    .hero-sub {
+      max-width: 520px;
+      font-size: clamp(1.02rem, 3.7vw, 1.24rem);
+      font-weight: 700;
+      line-height: 1.56;
+      color: var(--pearl-muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .hero-actions .wa-btn,
+    .hero-actions .ghost-btn {
+      max-width: none;
+    }
+
+    /* Sculptural Dark-Glass + Coral Glow Hero Visual (desktop centerpiece) */
+    .hero-visual {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-orb-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-orb-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 24px 38px rgba(8, 12, 22, 0.7));
+    }
+
+    .hero-profile-badge {
+      position: absolute;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background-color: var(--pearl-white);
+      border: 3px solid rgba(244, 241, 234, 0.92);
+      box-shadow:
+        0 0 0 8px rgba(255, 90, 78, 0.16),
+        0 20px 44px rgba(8, 12, 22, 0.65);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-profile-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fast entrance animation for Hero */
+    .hero-animate {
+      animation: fadeUpHero 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-animate-2 { animation-delay: 0.07s; }
+    .hero-animate-3 { animation-delay: 0.14s; }
+    .hero-animate-4 { animation-delay: 0.21s; }
+
+    @keyframes fadeUpHero {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       2. WHAT I DO
+       ========================================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: linear-gradient(160deg, rgba(30, 40, 64, 0.72) 0%, rgba(20, 27, 45, 0.94) 100%);
+      border: 1px solid var(--pearl-border);
+      border-radius: var(--radius-card);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 90, 78, 0.65), transparent);
+      opacity: 0.55;
+      transition: opacity 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 90, 78, 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 42px rgba(8, 12, 22, 0.48);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--electric-coral-soft);
+      border: 1px solid rgba(255, 90, 78, 0.34);
+      color: var(--electric-coral);
+    }
+
+    .service-card--ads .service-icon {
+      background: rgba(244, 241, 234, 0.1);
+      border-color: rgba(244, 241, 234, 0.24);
+      color: var(--pearl-white);
+    }
+
+    .service-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .service-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--pearl-white);
+    }
+
+    .service-desc {
+      font-size: 1.04rem;
+      line-height: 1.62;
+      color: var(--pearl-muted);
+    }
+
+    .solo-tag-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .solo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 20px;
+      background: rgba(26, 35, 56, 0.85);
+      border: 1px solid rgba(255, 90, 78, 0.36);
+      color: var(--pearl-white);
+      font-size: 0.97rem;
+      font-weight: 700;
+      line-height: 1.45;
+      max-width: 100%;
+    }
+
+    .solo-tag svg {
+      width: 20px;
+      height: 20px;
+      color: var(--electric-coral);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       3. WHO IT'S FOR
+       ========================================================= */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(26, 35, 56, 0.86);
+      border: 1px solid var(--pearl-border);
+      color: var(--pearl-white);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .chip svg {
+      width: 18px;
+      height: 18px;
+      color: var(--electric-coral);
+      flex-shrink: 0;
+    }
+
+    .chip:hover {
+      border-color: rgba(255, 90, 78, 0.55);
+      background: rgba(33, 44, 70, 0.95);
+      transform: translateY(-2px);
+    }
+
+    /* Pearl White contrast chip echoing reference palette */
+    .chip--more {
+      background-color: var(--pearl-white);
+      border-color: var(--pearl-white);
+      color: var(--ink-navy);
+      font-weight: 800;
+    }
+
+    .chip--more:hover {
+      background-color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    /* =========================================================
+       4. HOW IT WORKS
+       ========================================================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .step-card {
+      background: linear-gradient(160deg, rgba(26, 35, 56, 0.88) 0%, rgba(20, 27, 45, 0.96) 100%);
+      border: 1px solid var(--pearl-border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(255, 90, 78, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--electric-coral) 0%, var(--electric-coral-deep) 100%);
+      color: var(--pearl-white);
+      font-size: 1.24rem;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(255, 90, 78, 0.34);
+    }
+
+    .step-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--pearl-white);
+    }
+
+    /* =========================================================
+       5. FINAL CTA
+       ========================================================= */
+    .final-cta-section {
+      padding-top: 32px;
+      padding-bottom: 42px;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(80% 90% at 50% 105%, rgba(255, 90, 78, 0.3) 0%, rgba(255, 90, 78, 0.05) 52%, rgba(20, 27, 45, 0) 78%),
+        linear-gradient(160deg, var(--ink-navy-card) 0%, var(--ink-navy) 100%);
+      border: 1px solid var(--pearl-border);
+      border-radius: 28px;
+      padding: 40px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 24px 54px rgba(6, 9, 18, 0.52);
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--electric-coral), transparent);
+    }
+
+    .cta-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: var(--pearl-white);
+      border: 2.5px solid rgba(255, 90, 78, 0.75);
+      box-shadow: 0 0 0 6px rgba(255, 90, 78, 0.14), 0 12px 28px rgba(8, 12, 22, 0.48);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .cta-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cta-heading {
+      max-width: 620px;
+      font-size: clamp(1.48rem, 5.5vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--pearl-white);
+    }
+
+    /* =========================================================
+       FOOTER & PRIVACY POLICY
+       ========================================================= */
+    .site-footer {
+      border-top: 1px solid var(--pearl-border);
+      padding: 26px 0 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: center;
+      color: var(--pearl-subtle);
+      font-size: 0.94rem;
+    }
+
+    .footer-link {
+      color: var(--pearl-muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(244, 241, 234, 0.35);
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--electric-coral);
+    }
+
+    .privacy-section {
+      padding: 10px 0 96px;
+      scroll-margin-top: 24px;
+    }
+
+    .privacy-card {
+      background: rgba(20, 27, 45, 0.65);
+      border: 1px solid var(--pearl-border);
+      border-radius: 20px;
+      padding: 22px;
+      color: var(--pearl-subtle);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .privacy-card h2 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--pearl-muted);
+      margin-bottom: 8px;
+    }
+
+    .privacy-card p + p {
+      margin-top: 8px;
+    }
+
+    /* =========================================================
+       FLOATING WHATSAPP BUTTON (visible on scroll)
+       ========================================================= */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cta-bg) 0%, var(--electric-coral-deep) 100%);
+      color: var(--cta-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(255, 90, 78, 0.45);
+      border: 1px solid rgba(244, 241, 234, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.9);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease, filter 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .floating-wa::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--cta-bg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-wa.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .floating-wa.is-visible::before {
+      animation: waPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .floating-wa:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .floating-wa svg {
+      width: 28px;
+      height: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes waPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.65;
+      }
+      70% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================================
+       SCROLL REVEAL ANIMATION
+       ========================================================= */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js .reveal-delay-1 { transition-delay: 0.08s; }
+    .js .reveal-delay-2 { transition-delay: 0.16s; }
+
+    /* =========================================================
+       TABLET & DESKTOP SCALING
+       ========================================================= */
+    @media (min-width: 680px) {
+      .page-wrap {
+        padding: 0 28px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .site-header {
+        padding: 24px 0 12px;
+      }
+
+      .brand-avatar {
+        width: 48px;
+        height: 48px;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .hero-section {
+        padding: 16px 0 52px;
+      }
+
+      .hero-frame {
+        padding: 52px 44px;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        width: auto;
+      }
+
+      .hero-actions .wa-btn {
+        width: auto;
+        min-width: 270px;
+        padding: 15px 30px;
+        font-size: 1.12rem;
+      }
+
+      .wa-btn {
+        width: auto;
+        min-width: 290px;
+        padding: 16px 34px;
+        font-size: 1.16rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .service-card {
+        padding: 32px 28px;
+      }
+
+      .solo-tag {
+        border-radius: var(--radius-pill);
+        padding: 12px 24px;
+        font-size: 1.02rem;
+      }
+
+      .chips-wrap {
+        gap: 13px;
+      }
+
+      .chip {
+        padding: 12px 22px;
+        font-size: 1.02rem;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .step-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px;
+        gap: 18px;
+      }
+
+      .cta-box {
+        padding: 58px 40px;
+      }
+
+      .site-footer {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .floating-wa {
+        right: 26px;
+        bottom: 26px;
+        width: 62px;
+        height: 62px;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 36px;
+      }
+
+      .hero-visual {
+        display: flex;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-animate,
+      .floating-wa.is-visible::before {
+        animation: none !important;
+      }
+
+      .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .wa-btn,
+      .ghost-btn,
+      .header-cta,
+      .service-card,
+      .chip,
+      .step-card,
+      .floating-wa {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable Inline WhatsApp SVG Symbol -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="wa-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </symbol>
+  </svg>
+
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <!-- MINIMAL TOP BAR (inspired by the reference website) -->
+    <header class="site-header">
+      <a href="#top" class="brand">
+        <span class="brand-avatar">
+          <img src="profile.png" alt="Joh Solutions" width="48" height="48" decoding="async" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Joh Solutions</span>
+          <span class="brand-sub">Websites &amp; Meta Ads</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#who">Who It’s For</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <a
+        class="header-cta"
+        data-whatsapp-cta
+        href="#contact"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg aria-hidden="true"><use href="#wa-icon" /></svg>
+        <span>Contact</span>
+      </a>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section class="hero-section" id="top">
+        <div class="hero-frame">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-pill hero-animate">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+                </svg>
+                <span>Website Design + Meta Ads</span>
+              </div>
+
+              <h1 class="hero-title hero-animate hero-animate-2">
+                2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
+                <span class="highlight">website</span> ഉം
+                <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
+              </h1>
+
+              <p class="hero-sub hero-animate hero-animate-3">
+                Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
+              </p>
+
+              <div class="hero-actions hero-animate hero-animate-4">
+                <a
+                  id="hero-wa-cta"
+                  class="wa-btn"
+                  data-whatsapp-cta
+                  href="#contact"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg aria-hidden="true"><use href="#wa-icon" /></svg>
+                  <span>WhatsApp-ൽ contact ചെയ്യൂ</span>
+                </a>
+
+                <a class="ghost-btn" href="#how-it-works">
+                  <span>How It Works</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Bespoke Luminous Dark-Glass + Coral Glow Profile Emblem (Desktop) -->
+            <div class="hero-visual hero-animate hero-animate-3">
+              <div class="hero-orb-wrap">
+                <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="coralAura" cx="56%" cy="66%" r="54%">
+                      <stop offset="0%" stop-color="#FF5A4E" stop-opacity="0.58" />
+                      <stop offset="52%" stop-color="#FF5A4E" stop-opacity="0.14" />
+                      <stop offset="100%" stop-color="#141B2D" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="glassOrb" x1="60" y1="44" x2="296" y2="312" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F4F1EA" stop-opacity="0.22" />
+                      <stop offset="32%" stop-color="#222D48" stop-opacity="0.72" />
+                      <stop offset="72%" stop-color="#111728" stop-opacity="0.92" />
+                      <stop offset="100%" stop-color="#FF5A4E" stop-opacity="0.48" />
+                    </linearGradient>
+                    <linearGradient id="coralRim" x1="88" y1="262" x2="292" y2="148" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FF5A4E" stop-opacity="0.95" />
+                      <stop offset="50%" stop-color="#F4F1EA" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#FF5A4E" stop-opacity="0.12" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Coral atmosphere -->
+                  <circle cx="192" cy="204" r="152" fill="url(#coralAura)" />
+
+                  <!-- Outer orbital hairline -->
+                  <circle cx="180" cy="180" r="138" stroke="#F4F1EA" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="4 8" />
+
+                  <!-- Dark glass sphere -->
+                  <circle cx="180" cy="180" r="118" fill="url(#glassOrb)" stroke="#F4F1EA" stroke-opacity="0.24" stroke-width="1.5" />
+
+                  <!-- Specular top-left glass reflection -->
+                  <path d="M104 120C119 92 148 78 184 78" stroke="#F4F1EA" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Sweeping electric coral refraction arc -->
+                  <path d="M92 234C134 278 230 276 272 208C282 190 287 170 286 150" stroke="url(#coralRim)" stroke-width="5" stroke-linecap="round" />
+
+                  <!-- Coral orbital accent dots -->
+                  <circle cx="290" cy="122" r="4" fill="#FF5A4E" />
+                  <circle cx="72" cy="242" r="3" fill="#F4F1EA" fill-opacity="0.65" />
+                </svg>
+
+                <div class="hero-profile-badge">
+                  <img src="profile.png" alt="Joh Solutions profile" width="146" height="146" decoding="async" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WHAT I DO -->
+      <section id="services" aria-labelledby="services-heading">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Services</span>
+          <h2 class="section-title" id="services-heading">What I Do</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <line x1="3" y1="9" x2="21" y2="9" />
+                <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                <line x1="7" y1="13.5" x2="13" y2="13.5" />
+                <line x1="7" y1="16.5" x2="17" y2="16.5" />
+              </svg>
+            </div>
+            <h3 class="service-title">Website Design</h3>
+            <p class="service-desc">
+              ഏത് field-ലുള്ള business-നും അനുയോജ്യമായ professional website.
+            </p>
+          </article>
+
+          <article class="service-card service-card--ads reveal reveal-delay-1">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a4 4 0 0 1 0 8" />
+                <path d="M21 5a8 8 0 0 1 0 14" />
+                <path d="M3 10v4a1 1 0 0 0 1 1h3l5 3V6L7 9H4a1 1 0 0 0-1 1Z" />
+              </svg>
+            </div>
+            <h3 class="service-title">Meta Ads</h3>
+            <p class="service-desc">
+              ശരിയായ audience-ലേക്ക് നിങ്ങളുടെ business എത്തിക്കാൻ Facebook &amp; Instagram ads.
+            </p>
+          </article>
+        </div>
+
+        <div class="solo-tag-wrap reveal reveal-delay-2">
+          <div class="solo-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>രണ്ടും ഒരാൾ തന്നെ - വേറെ ആളുകളെ ഏൽപ്പിക്കേണ്ട.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHO IT'S FOR -->
+      <section id="who" aria-labelledby="who-heading">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Kerala Businesses</span>
+          <h2 class="section-title" id="who-heading">Who It’s For</h2>
+        </div>
+
+        <div class="chips-wrap reveal reveal-delay-1" role="list">
+          <span class="chip" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9 5 4h14l2 5" />
+              <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+              <path d="M5 12v8h14v-8" />
+            </svg>
+            Shops
+          </span>
+
+          <span class="chip" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+              <path d="M7 2v20" />
+              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+            </svg>
+            Restaurants
+          </span>
+
+          <span class="chip" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="M12 8v8" />
+              <path d="M8 12h8" />
+            </svg>
+            Clinics
+          </span>
+
+          <span class="chip" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18" />
+              <path d="M5 21V7l7-4 7 4v14" />
+              <path d="M9 21v-6h6v6" />
+            </svg>
+            Real Estate
+          </span>
+
+          <span class="chip" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+              <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+            </svg>
+            Education
+          </span>
+
+          <span class="chip" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="7" width="18" height="13" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            Services
+          </span>
+
+          <span class="chip chip--more" role="listitem">+ കൂടുതൽ</span>
+        </div>
+      </section>
+
+      <!-- 4. HOW IT WORKS -->
+      <section id="how-it-works" aria-labelledby="how-heading">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Simple Process</span>
+          <h2 class="section-title" id="how-heading">How It Works</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <p class="step-text">WhatsApp-ൽ message അയക്കൂ</p>
+          </li>
+
+          <li class="step-card reveal reveal-delay-1">
+            <span class="step-num" aria-hidden="true">2</span>
+            <p class="step-text">നിങ്ങളുടെ business-നെ പറ്റി പറയൂ</p>
+          </li>
+
+          <li class="step-card reveal reveal-delay-2">
+            <span class="step-num" aria-hidden="true">3</span>
+            <p class="step-text">Website-ഉം ads-ഉം തുടങ്ങാം</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 5. FINAL CTA -->
+      <section class="final-cta-section" id="contact" aria-labelledby="cta-heading">
+        <div class="cta-box reveal">
+          <div class="cta-avatar">
+            <img src="profile.png" alt="Joh Solutions" width="72" height="72" loading="lazy" decoding="async" />
+          </div>
+
+          <h2 class="cta-heading" id="cta-heading">
+            താൽപ്പര്യമുണ്ടെങ്കിൽ ഇപ്പോൾ തന്നെ contact ചെയ്യൂ
+          </h2>
+
+          <a
+            class="wa-btn"
+            data-whatsapp-cta
+            href="#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg aria-hidden="true"><use href="#wa-icon" /></svg>
+            <span>WhatsApp-ൽ contact ചെയ്യൂ</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p>&copy; 2027 Joh Solutions</p>
+      <a class="footer-link" href="#privacy">Privacy Policy</a>
+    </footer>
+
+    <!-- SHORT PLACEHOLDER PRIVACY POLICY -->
+    <section class="privacy-section" id="privacy" aria-labelledby="privacy-heading">
+      <div class="privacy-card">
+        <h2 id="privacy-heading">Privacy Policy (Placeholder)</h2>
+        <p>
+          This page is operated by Joh Solutions. We do not collect personal details through forms on this page.
+          When you tap a WhatsApp button, you are redirected to WhatsApp where your message and phone number are shared directly with us to discuss your website or advertising inquiry.
+        </p>
+        <p>
+          If Meta Pixel is enabled on this site, Meta may collect anonymous browsing and button-click events to measure ad performance in accordance with Meta’s privacy policy. You can contact Joh Solutions on WhatsApp anytime to request deletion of your inquiry details.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON (visible on scroll) -->
+  <a
+    id="floating-wa"
+    class="floating-wa"
+    data-whatsapp-cta
+    href="#contact"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp-ൽ contact ചെയ്യൂ"
+  >
+    <svg aria-hidden="true"><use href="#wa-icon" /></svg>
+  </a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Build WhatsApp URL from the top-of-file constants
+      const cleanNumber = String(WHATSAPP_NUMBER).replace(/[^\dA-Za-z]/g, '');
+      const whatsappUrl =
+        'https://wa.me/' +
+        encodeURIComponent(cleanNumber) +
+        '?text=' +
+        encodeURIComponent(WHATSAPP_MESSAGE);
+
+      // Apply WhatsApp URL & Meta Pixel Contact tracking to every WhatsApp CTA
+      const waButtons = document.querySelectorAll('[data-whatsapp-cta]');
+      waButtons.forEach(function (btn) {
+        btn.setAttribute('href', whatsappUrl);
+        btn.addEventListener('click', function () {
+          if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Contact');
+          }
+        });
+      });
+
+      // Show floating WhatsApp button on scroll (once hero CTA scrolls out of view)
+      const floatingBtn = document.getElementById('floating-wa');
+      const heroCta = document.getElementById('hero-wa-cta');
+
+      function updateFloatingButton() {
+        if (!floatingBtn) return;
+        const scrolledPastHero = heroCta
+          ? heroCta.getBoundingClientRect().bottom < 20
+          : window.scrollY > 220;
+        const shouldShow = scrolledPastHero || window.scrollY > 240;
+        floatingBtn.classList.toggle('is-visible', shouldShow);
+      }
+
+      window.addEventListener('scroll', updateFloatingButton, { passive: true });
+      window.addEventListener('resize', updateFloatingButton, { passive: true });
+      updateFloatingButton();
+
+      // Subtle fade-up animation on scroll
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
