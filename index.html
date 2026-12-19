@@ -87,7 +87,7 @@
 
   <style>
     :root {
-      /* Reference Color Combination: Glacier Blue + Midnight Navy + Electric Lemon Yellow */
+      /* Palette: Glacier Blue + Midnight Navy + Electric Lemon Yellow */
       --glacier: #A8D7F7;
       --glacier-bg: #E5F3FD;
       --glacier-bg-deep: #D5ECFC;
@@ -149,22 +149,22 @@
       overflow: hidden;
     }
 
-    /* Soft breathing Glacier + Electric Lemon aura behind main card (berlinads-inspired) */
+    /* Soft breathing Glacier + Electric Lemon aura */
     .ambient-glow {
       position: fixed;
-      top: 8%;
+      top: 6%;
       left: 50%;
-      width: 520px;
-      height: 520px;
+      width: min(820px, 120vw);
+      height: 540px;
       transform: translateX(-50%);
       border-radius: 50%;
       background: radial-gradient(
         circle,
         rgba(168, 215, 247, 0.65) 0%,
-        rgba(244, 245, 0, 0.16) 48%,
+        rgba(244, 245, 0, 0.14) 48%,
         transparent 72%
       );
-      filter: blur(55px);
+      filter: blur(60px);
       pointer-events: none;
       z-index: 0;
       animation: pulseAmbient 6.5s ease-in-out infinite alternate;
@@ -196,17 +196,110 @@
       outline-offset: 3px;
     }
 
-    /* Centered Mobile-First Conversion Column (clean card stack like berlinads.in) */
+    /* =========================================================
+       RESPONSIVE PAGE SHELL
+       Mobile: 375–430px focused card column
+       Tablet/Desktop: scales cleanly up to 1000px centered
+       ========================================================= */
     .page-shell {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 20px 16px 96px;
+      padding: 18px 16px 96px;
       display: flex;
       flex-direction: column;
       gap: 20px;
+    }
+
+    /* Desktop-only floating frosted top bar (hidden on mobile so Hero stays above the fold) */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 16px 12px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--card-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glacier-border);
+      border-top-color: #FFFFFF;
+      box-shadow: 0 12px 32px -10px rgba(6, 27, 61, 0.1);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #F4FAFF;
+      border: 1.5px solid var(--glacier);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-brand-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--midnight);
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.94rem;
+      color: var(--midnight-soft);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--midnight);
+    }
+
+    .nav-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 60%, var(--lemon-deep) 100%);
+      border: 1.5px solid var(--midnight);
+      color: var(--midnight);
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px -2px rgba(244, 245, 0, 0.72);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -2px rgba(244, 245, 0, 0.9);
+    }
+
+    .nav-cta-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     /* Shared Frosted White Glass Card */
@@ -218,15 +311,18 @@
       border: 1.5px solid var(--glacier-border);
       border-top-color: #FFFFFF;
       box-shadow: var(--shadow-card);
-      padding: 28px 22px;
+      padding: 28px 20px;
     }
 
-    /* Section Eyebrow inside Cards */
+    .card-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
     .card-eyebrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       padding: 4px 14px;
       border-radius: var(--radius-pill);
       background: var(--glacier-tint);
@@ -236,31 +332,25 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .card-head {
-      text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .card-title {
-      font-size: 1.42rem;
+      font-size: clamp(1.38rem, 4.4vw, 1.95rem);
       font-weight: 800;
       line-height: 1.24;
       color: var(--midnight);
     }
 
     /* =========================================================
-       SIGNATURE SINGLE-LINE ELECTRIC LEMON CTA BUTTON
-       Exact berlinads-style high-voltage yellow + crisp dark border
+       SINGLE-LINE ELECTRIC LEMON CTA BUTTON
        ========================================================= */
     .cta-btn {
       position: relative;
       overflow: hidden;
       width: 100%;
       min-height: 58px;
-      padding: 15px 24px;
+      padding: 15px 26px;
       border-radius: var(--radius-pill);
       background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 55%, var(--lemon-deep) 100%);
       border: 1.5px solid var(--midnight);
@@ -342,22 +432,39 @@
     }
 
     /* =========================================================
-       1. HERO CARD (berlinads-inspired centered focal card)
+       1. HERO CARD
+       Mobile: Centered single-column card (avatar at top center)
+       Desktop (>= 860px): Spacious 2-column split inside 1000px card
        ========================================================= */
     .hero-card {
+      padding: 30px 20px 26px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
       text-align: center;
-      padding: 32px 22px 26px;
+    }
+
+    .hero-profile-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-copy-col {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* Top-center circular profile picture with radiant gradient ring + verified check */
     .avatar-wrap {
       position: relative;
       width: 96px;
       height: 96px;
-      margin-bottom: 16px;
     }
 
     .avatar-ring {
@@ -424,6 +531,27 @@
       height: 13px;
     }
 
+    /* Desktop-only caption inside the right-side profile panel */
+    .profile-panel-caption {
+      display: none;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .profile-panel-name {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--midnight);
+      line-height: 1.2;
+    }
+
+    .profile-panel-role {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--midnight-muted);
+      margin-top: 4px;
+    }
+
     .hero-pill {
       display: inline-flex;
       align-items: center;
@@ -433,10 +561,10 @@
       background: var(--glacier-tint);
       border: 1.5px solid var(--glacier);
       color: var(--midnight);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-pill-dot {
@@ -447,13 +575,13 @@
     }
 
     .hero-title {
-      font-size: clamp(1.38rem, 5.4vw, 1.82rem);
+      font-size: clamp(1.38rem, 5.4vw, 2.35rem);
       font-weight: 800;
-      line-height: 1.38;
+      line-height: 1.36;
       color: var(--midnight);
       text-wrap: balance;
       margin-bottom: 12px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.012em;
     }
 
     .hero-title .highlight {
@@ -465,17 +593,23 @@
     }
 
     .hero-sub {
-      max-width: 380px;
-      font-size: 0.96rem;
+      max-width: 460px;
+      font-size: clamp(0.96rem, 3.4vw, 1.14rem);
       font-weight: 700;
-      line-height: 1.56;
+      line-height: 1.58;
       color: var(--midnight-soft);
       margin-bottom: 24px;
     }
 
+    .hero-cta-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
     .hero-meta-line {
       margin-top: 14px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--midnight-muted);
       display: inline-flex;
@@ -490,7 +624,6 @@
       background-color: var(--glacier);
     }
 
-    /* Entrance animation */
     .hero-animate {
       animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -512,17 +645,17 @@
     /* =========================================================
        2. WHAT I DO
        ========================================================= */
-    .services-stack {
+    .services-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .service-item {
       background: rgba(232, 245, 254, 0.65);
       border: 1px solid rgba(168, 215, 247, 0.85);
       border-radius: var(--radius-inner);
-      padding: 18px;
+      padding: 20px;
       display: flex;
       align-items: flex-start;
       gap: 14px;
@@ -532,13 +665,13 @@
 
     .service-item:hover {
       transform: translateY(-2px);
-      background: rgba(232, 245, 254, 0.95);
+      background: rgba(232, 245, 254, 0.96);
       border-color: var(--midnight);
     }
 
     .service-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       background-color: var(--midnight);
       color: var(--lemon);
@@ -554,37 +687,40 @@
     }
 
     .service-icon svg {
-      width: 22px;
-      height: 22px;
+      width: 23px;
+      height: 23px;
     }
 
     .service-title {
-      font-size: 1.12rem;
+      font-size: 1.16rem;
       font-weight: 800;
       line-height: 1.25;
       color: var(--midnight);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .service-desc {
-      font-size: 0.93rem;
-      line-height: 1.58;
+      font-size: 0.96rem;
+      line-height: 1.62;
       color: var(--midnight-soft);
     }
 
-    /* Clean highlighted solo tag pill right under both cards */
+    .solo-pill-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
     .solo-pill {
-      margin-top: 14px;
-      width: 100%;
-      padding: 11px 16px;
+      padding: 11px 18px;
       border-radius: var(--radius-pill);
       background: rgba(244, 245, 0, 0.22);
       border: 1.5px solid rgba(6, 27, 61, 0.22);
       color: var(--midnight);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 800;
       line-height: 1.45;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
@@ -592,8 +728,8 @@
     }
 
     .solo-pill svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       color: var(--midnight);
     }
@@ -605,27 +741,29 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 9px;
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto;
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
+      gap: 8px;
+      padding: 10px 16px;
       border-radius: var(--radius-pill);
       background: #F4FAFF;
       border: 1.5px solid var(--glacier);
       color: var(--midnight);
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 700;
       line-height: 1.2;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .chip svg {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       color: var(--midnight-soft);
       flex-shrink: 0;
     }
@@ -649,29 +787,35 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
     .step-item {
       background: rgba(232, 245, 254, 0.62);
       border: 1px solid rgba(168, 215, 247, 0.85);
       border-radius: var(--radius-inner);
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       gap: 14px;
       text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--midnight);
     }
 
     .step-num {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background-color: var(--midnight);
       color: var(--lemon);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -681,9 +825,9 @@
     }
 
     .step-text {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
-      line-height: 1.42;
+      line-height: 1.44;
       color: var(--midnight);
     }
 
@@ -692,52 +836,48 @@
        ========================================================= */
     .final-cta-card {
       background:
-        radial-gradient(90% 80% at 50% 110%, rgba(244, 245, 0, 0.2) 0%, transparent 65%),
+        radial-gradient(90% 80% at 50% 115%, rgba(244, 245, 0, 0.2) 0%, transparent 65%),
         linear-gradient(165deg, #0A2550 0%, var(--midnight) 100%);
       border-radius: var(--radius-card);
       border: 1.5px solid rgba(168, 215, 247, 0.35);
-      padding: 32px 22px 28px;
+      padding: 34px 22px 30px;
       text-align: center;
       color: #FFFFFF;
-      box-shadow: 0 22px 50px -10px rgba(6, 27, 61, 0.32);
+      box-shadow: 0 22px 50px -10px rgba(6, 27, 61, 0.3);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
 
     .final-cta-heading {
-      font-size: clamp(1.32rem, 5vw, 1.65rem);
+      max-width: 600px;
+      font-size: clamp(1.34rem, 4.8vw, 2.05rem);
       font-weight: 800;
-      line-height: 1.38;
+      line-height: 1.36;
       color: #FFFFFF;
       text-wrap: balance;
     }
 
     .final-cta-card .cta-btn {
-      border-color: rgba(255, 255, 255, 0.7);
+      border-color: rgba(255, 255, 255, 0.72);
       box-shadow: 0 12px 34px -2px rgba(244, 245, 0, 0.55);
     }
 
     /* =========================================================
-       MINIMAL FOOTER & PRIVACY POLICY (berlinads-style quiet footer)
+       FOOTER & PRIVACY POLICY
        ========================================================= */
     .site-footer {
-      text-align: center;
       padding: 6px 8px 4px;
       color: var(--midnight-muted);
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       line-height: 1.6;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-    }
-
-    .footer-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: center;
     }
 
     .footer-link {
@@ -753,21 +893,21 @@
     }
 
     .privacy-section {
-      scroll-margin-top: 20px;
+      scroll-margin-top: 24px;
     }
 
     .privacy-card {
       background: rgba(255, 255, 255, 0.65);
       border: 1px solid var(--glacier-border);
       border-radius: 20px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       color: var(--midnight-muted);
-      font-size: 0.8rem;
-      line-height: 1.62;
+      font-size: 0.84rem;
+      line-height: 1.65;
     }
 
     .privacy-card h2 {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--midnight);
       margin-bottom: 6px;
@@ -867,7 +1007,7 @@
     }
 
     /* =========================================================
-       SMALL MOBILE & DESKTOP REFINEMENTS
+       SMALL PHONES (<= 380px)
        ========================================================= */
     @media (max-width: 380px) {
       .hero-card {
@@ -886,23 +1026,101 @@
       }
     }
 
-    @media (min-width: 760px) {
+    /* =========================================================
+       TABLET BREAKPOINT (>= 720px)
+       ========================================================= */
+    @media (min-width: 720px) {
       .page-shell {
-        max-width: 560px;
-        padding: 40px 20px 104px;
+        max-width: 760px;
+        padding: 28px 24px 104px;
         gap: 24px;
       }
 
-      .hero-card {
-        padding: 38px 34px 32px;
+      .desktop-nav {
+        display: flex;
       }
 
       .glass-card {
-        padding: 32px 30px;
+        padding: 36px 32px;
+      }
+
+      .card-head {
+        margin-bottom: 26px;
+      }
+
+      .cta-btn {
+        width: auto;
+        min-width: 240px;
+        padding: 16px 34px;
+        font-size: 1.12rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .service-item {
+        flex-direction: column;
+        padding: 24px 22px;
+        gap: 14px;
+      }
+
+      .service-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+      }
+
+      .solo-pill-wrap {
+        margin-top: 22px;
+      }
+
+      .solo-pill {
+        padding: 12px 26px;
+        font-size: 0.96rem;
+      }
+
+      .chips-wrap {
+        gap: 12px;
+      }
+
+      .chip {
+        padding: 12px 22px;
+        font-size: 1rem;
+      }
+
+      .steps-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .step-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 22px;
+        gap: 16px;
+      }
+
+      .step-num {
+        width: 44px;
+        height: 44px;
+        font-size: 1.16rem;
+      }
+
+      .step-text {
+        font-size: 1.05rem;
       }
 
       .final-cta-card {
-        padding: 38px 34px 34px;
+        padding: 46px 40px;
+        gap: 26px;
+      }
+
+      .site-footer {
+        flex-direction: row;
+        text-align: left;
+        padding: 10px 6px 4px;
       }
 
       .floating-wa {
@@ -910,6 +1128,105 @@
         bottom: 28px;
         width: 62px;
         height: 62px;
+      }
+    }
+
+    /* =========================================================
+       LAPTOP & DESKTOP BREAKPOINT (>= 960px — max-width 1000px)
+       ========================================================= */
+    @media (min-width: 960px) {
+      .page-shell {
+        max-width: 1000px;
+        padding: 32px 24px 112px;
+        gap: 28px;
+      }
+
+      .hero-card {
+        padding: 48px 46px;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1.38fr 0.72fr;
+        gap: 44px;
+        text-align: left;
+      }
+
+      /* Left column: Headline + Sub-line + Contact Me CTA */
+      .hero-copy-col {
+        grid-column: 1;
+        grid-row: 1;
+        align-items: flex-start;
+      }
+
+      /* Right column: Dedicated Frosted Profile Showcase Panel */
+      .hero-profile-col {
+        grid-column: 2;
+        grid-row: 1;
+        background: linear-gradient(160deg, rgba(229, 243, 253, 0.85) 0%, rgba(213, 236, 252, 0.55) 100%);
+        border: 1.5px solid rgba(168, 215, 247, 0.9);
+        border-radius: 24px;
+        padding: 36px 26px;
+      }
+
+      .avatar-wrap {
+        width: 132px;
+        height: 132px;
+      }
+
+      .avatar-verified {
+        width: 32px;
+        height: 32px;
+        right: 4px;
+        bottom: 4px;
+      }
+
+      .avatar-verified svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .profile-panel-caption {
+        display: block;
+      }
+
+      .hero-cta-wrap {
+        justify-content: flex-start;
+      }
+
+      .hero-meta-line {
+        display: none;
+      }
+
+      .glass-card {
+        padding: 44px 42px;
+      }
+
+      .services-grid {
+        gap: 22px;
+      }
+
+      .service-item {
+        padding: 28px 26px;
+      }
+
+      .service-title {
+        font-size: 1.28rem;
+      }
+
+      .service-desc {
+        font-size: 1.02rem;
+      }
+
+      .steps-list {
+        gap: 20px;
+      }
+
+      .step-item {
+        padding: 28px 24px;
+      }
+
+      .final-cta-card {
+        padding: 54px 48px;
       }
     }
 
@@ -934,8 +1251,10 @@
 
       .cta-btn,
       .cta-btn-arrow,
+      .nav-cta-btn,
       .service-item,
       .chip,
+      .step-item,
       .floating-wa {
         transition: none !important;
       }
@@ -956,53 +1275,96 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <div class="page-shell">
-    <!-- 1. HERO CARD -->
-    <main class="glass-card hero-card" id="top">
-      <div class="avatar-wrap hero-animate">
-        <div class="avatar-ring">
-          <div class="avatar-inner">
-            <img src="profile-glacier.png" alt="Joh Solutions" width="96" height="96" decoding="async" />
-          </div>
-        </div>
-        <span class="avatar-verified" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
+    <!-- DESKTOP / TABLET FLOATING NAVBAR (auto-hidden on mobile) -->
+    <header class="desktop-nav">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-img">
+          <img src="profile-glacier.png" alt="Joh Solutions" width="36" height="36" decoding="async" />
         </span>
-      </div>
+        <span class="nav-brand-name">Joh Solutions</span>
+      </a>
 
-      <div class="hero-pill hero-animate">
-        <span class="hero-pill-dot" aria-hidden="true"></span>
-        <span>Website Design + Meta Ads</span>
-      </div>
-
-      <h1 class="hero-title hero-animate hero-animate-2">
-        2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
-        <span class="highlight">website</span> ഉം
-        <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
-      </h1>
-
-      <p class="hero-sub hero-animate hero-animate-2">
-        Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
-      </p>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">What I Do</a>
+        <a href="#who">Who It’s For</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
 
       <a
-        id="hero-wa-cta"
-        class="cta-btn hero-animate hero-animate-3"
+        class="nav-cta-btn"
         data-whatsapp-cta
         href="#contact"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <svg class="cta-btn-wa" aria-hidden="true"><use href="#wa-icon" /></svg>
-        <span class="cta-btn-label">Contact Me</span>
-        <svg class="cta-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
+        <svg aria-hidden="true"><use href="#wa-icon" /></svg>
+        <span>Contact Me</span>
+        <svg aria-hidden="true"><use href="#arrow-right" /></svg>
       </a>
+    </header>
 
-      <div class="hero-meta-line hero-animate hero-animate-3">
-        <span>Joh Solutions</span>
-        <span class="hero-meta-dot" aria-hidden="true"></span>
-        <span>Kerala Small Businesses</span>
+    <!-- 1. HERO CARD -->
+    <main class="glass-card hero-card" id="top">
+      <div class="hero-layout">
+        <!-- Profile Avatar (top-center on mobile, right showcase panel on laptop/PC) -->
+        <div class="hero-profile-col hero-animate">
+          <div class="avatar-wrap">
+            <div class="avatar-ring">
+              <div class="avatar-inner">
+                <img src="profile-glacier.png" alt="Joh Solutions" width="132" height="132" decoding="async" />
+              </div>
+            </div>
+            <span class="avatar-verified" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="profile-panel-caption">
+            <p class="profile-panel-name">Joh Solutions</p>
+            <p class="profile-panel-role">Kerala Businesses</p>
+          </div>
+        </div>
+
+        <!-- Hero Copy + Primary CTA (below avatar on mobile, left column on laptop/PC) -->
+        <div class="hero-copy-col">
+          <div class="hero-pill hero-animate">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span>Website Design + Meta Ads</span>
+          </div>
+
+          <h1 class="hero-title hero-animate hero-animate-2">
+            2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
+            <span class="highlight">website</span> ഉം
+            <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
+          </h1>
+
+          <p class="hero-sub hero-animate hero-animate-2">
+            Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
+          </p>
+
+          <div class="hero-cta-wrap hero-animate hero-animate-3">
+            <a
+              id="hero-wa-cta"
+              class="cta-btn"
+              data-whatsapp-cta
+              href="#contact"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="cta-btn-wa" aria-hidden="true"><use href="#wa-icon" /></svg>
+              <span class="cta-btn-label">Contact Me</span>
+              <svg class="cta-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
+            </a>
+          </div>
+
+          <div class="hero-meta-line hero-animate hero-animate-3">
+            <span>Joh Solutions</span>
+            <span class="hero-meta-dot" aria-hidden="true"></span>
+            <span>Kerala Small Businesses</span>
+          </div>
+        </div>
       </div>
     </main>
 
@@ -1013,7 +1375,7 @@
         <h2 class="card-title" id="services-heading">Website Design &amp; Meta Ads</h2>
       </div>
 
-      <div class="services-stack">
+      <div class="services-grid">
         <article class="service-item">
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1050,11 +1412,13 @@
         </article>
       </div>
 
-      <div class="solo-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
-        <span>രണ്ടും ഒരാൾ തന്നെ - വേറെ ആളുകളെ ഏൽപ്പിക്കേണ്ട.</span>
+      <div class="solo-pill-wrap">
+        <div class="solo-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <span>രണ്ടും ഒരാൾ തന്നെ - വേറെ ആളുകളെ ഏൽപ്പിക്കേണ്ട.</span>
+        </div>
       </div>
     </section>
 
@@ -1168,11 +1532,8 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
-      <div class="footer-links">
-        <span>&copy; 2027 Joh Solutions</span>
-        <span aria-hidden="true">&middot;</span>
-        <a class="footer-link" href="#privacy">Privacy Policy</a>
-      </div>
+      <p>&copy; 2027 Joh Solutions</p>
+      <a class="footer-link" href="#privacy">Privacy Policy</a>
     </footer>
 
     <!-- SHORT PLACEHOLDER PRIVACY POLICY -->
