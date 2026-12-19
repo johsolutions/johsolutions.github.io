@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#E5F3FD" />
+  <meta name="theme-color" content="#061B3D" />
 
   <!-- =========================================================
        QUICK SETUP:
@@ -12,10 +12,10 @@
        - Previous Coral theme backup is stored in: theme-coral.html
        ========================================================= -->
 
-  <title>Joh Solutions — Website Design &amp; Meta Ads for Kerala Businesses</title>
+  <title>Joh Solutions — Website Design &amp; Meta Ads</title>
   <meta
     name="description"
-    content="Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും. Kerala-യിലെ small businesses-ന് അനുയോജ്യമായ professional website design, Facebook & Instagram ads — Joh Solutions."
+    content="Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും. Kerala-യിലെ businesses-ന് professional website design, Facebook & Instagram ads — Joh Solutions."
   />
 
   <!-- Favicon & Touch Icon -->
@@ -51,16 +51,13 @@
   <script>
     const WHATSAPP_NUMBER = '918891557858';
     const WHATSAPP_MESSAGE = 'Hi, I want a website and Meta Ads';
-
-    // Progressive enhancement flag for scroll reveal animations
-    document.documentElement.classList.add('js');
   </script>
 
   <!-- =========================================================
        META PIXEL BASE CODE (PLACEHOLDER)
        Uncomment this block and replace YOUR_META_PIXEL_ID with
-       your actual Meta Pixel ID. WhatsApp clicks automatically
-       fire fbq('track', 'Contact') once enabled.
+       your actual Meta Pixel ID. Clicking Contact Me fires
+       fbq('track', 'Contact') automatically once enabled.
        =========================================================
   <script>
     !function(f,b,e,v,n,t,s)
@@ -87,33 +84,25 @@
 
   <style>
     :root {
-      /* Palette: Glacier Blue + Midnight Navy + Electric Lemon Yellow */
-      --glacier: #A8D7F7;
-      --glacier-bg: #E5F3FD;
-      --glacier-bg-deep: #D5ECFC;
-      --glacier-tint: rgba(168, 215, 247, 0.28);
-      --glacier-border: rgba(168, 215, 247, 0.85);
+      /* Palette: Midnight Navy + Glacier Blue + Electric Lemon Yellow */
+      --navy-deep: #041126;
+      --navy: #061B3D;
+      --navy-surface: #0A224A;
 
-      --midnight: #061B3D;
-      --midnight-soft: #2E456B;
-      --midnight-muted: #5A7094;
+      --glacier: #A8D7F7;
+      --glacier-soft: rgba(168, 215, 247, 0.1);
+      --glacier-line: rgba(168, 215, 247, 0.16);
+      --glacier-border: rgba(168, 215, 247, 0.28);
 
       --lemon-bright: #FAFF54;
       --lemon: #F4F500;
       --lemon-deep: #E2E400;
 
-      --card-surface: rgba(255, 255, 255, 0.92);
-      --radius-card: 28px;
-      --radius-inner: 20px;
-      --radius-pill: 9999px;
+      --white: #FFFFFF;
+      --text-body: #CBE5FA;
+      --text-muted: rgba(168, 215, 247, 0.62);
 
-      --shadow-card:
-        0 20px 50px -12px rgba(6, 27, 61, 0.12),
-        0 4px 18px rgba(6, 27, 61, 0.04),
-        inset 0 1px 1px #FFFFFF;
-      --shadow-cta:
-        0 12px 32px -4px rgba(244, 245, 0, 0.82),
-        0 4px 12px rgba(6, 27, 61, 0.12);
+      --radius-pill: 9999px;
     }
 
     *,
@@ -122,66 +111,47 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--glacier-bg);
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--navy-deep);
       -webkit-text-size-adjust: 100%;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: 'Baloo Chettan 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-weight: 700;
-      color: var(--midnight);
-      background: linear-gradient(180deg, #EDF7FE 0%, var(--glacier-bg) 45%, var(--glacier-bg-deep) 100%);
-      line-height: 1.55;
+      color: var(--white);
+      background:
+        radial-gradient(90% 52% at 50% 0%, rgba(168, 215, 247, 0.2) 0%, rgba(6, 27, 61, 0) 68%),
+        radial-gradient(60% 40% at 50% 78%, rgba(244, 245, 0, 0.08) 0%, rgba(6, 27, 61, 0) 70%),
+        linear-gradient(180deg, var(--navy) 0%, #051633 55%, var(--navy-deep) 100%);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
-    .svg-sprite {
-      position: absolute;
-      width: 0;
-      height: 0;
-      overflow: hidden;
-    }
-
-    /* Soft breathing Glacier + Electric Lemon aura */
-    .ambient-glow {
+    /* Subtle architectural dot-grid studio texture */
+    .studio-grid {
       position: fixed;
-      top: 6%;
-      left: 50%;
-      width: min(820px, 120vw);
-      height: 540px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(168, 215, 247, 0.65) 0%,
-        rgba(244, 245, 0, 0.14) 48%,
-        transparent 72%
-      );
-      filter: blur(60px);
+      inset: 0;
       pointer-events: none;
       z-index: 0;
-      animation: pulseAmbient 6.5s ease-in-out infinite alternate;
+      background-image: radial-gradient(rgba(168, 215, 247, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 38%, #000 10%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 38%, #000 10%, transparent 78%);
+      opacity: 0.7;
     }
 
-    @keyframes pulseAmbient {
-      from {
-        transform: translateX(-50%) scale(0.95);
-        opacity: 0.78;
-      }
-      to {
-        transform: translateX(-50%) scale(1.06);
-        opacity: 1;
-      }
-    }
-
-    h1, h2, h3, p {
+    h1, h2, p {
       margin: 0;
     }
 
@@ -190,183 +160,192 @@
       text-decoration: none;
     }
 
+    button {
+      font-family: inherit;
+    }
+
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid var(--midnight);
+      outline: 3px solid var(--lemon);
       outline-offset: 3px;
     }
 
     /* =========================================================
-       RESPONSIVE PAGE SHELL
-       Mobile: 375–430px focused card column
-       Tablet/Desktop: scales cleanly up to 1000px centered
+       MAIN SINGLE-SCREEN STAGE (Zero clutter, balanced 100dvh)
        ========================================================= */
-    .page-shell {
+    .stage {
       position: relative;
       z-index: 1;
+      flex: 1 0 auto;
       width: 100%;
-      max-width: 520px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 18px 16px 96px;
+      padding: 28px 20px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Desktop-only floating frosted top bar (hidden on mobile so Hero stays above the fold) */
-    .desktop-nav {
-      display: none;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 12px 16px 12px 20px;
-      border-radius: var(--radius-pill);
-      background: var(--card-surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid var(--glacier-border);
-      border-top-color: #FFFFFF;
-      box-shadow: 0 12px 32px -10px rgba(6, 27, 61, 0.1);
+      justify-content: center;
+      text-align: center;
     }
 
-    .nav-brand {
-      display: inline-flex;
+    /* Profile Emblem */
+    .profile-block {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .nav-brand-img {
-      width: 36px;
-      height: 36px;
+    .avatar-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 10px;
+    }
+
+    .avatar-ring {
+      width: 100%;
+      height: 100%;
+      padding: 2.5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--glacier) 0%, rgba(168, 215, 247, 0.45) 55%, var(--lemon) 100%);
+      box-shadow:
+        0 12px 32px rgba(4, 17, 38, 0.6),
+        0 0 28px rgba(168, 215, 247, 0.22);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       background-color: #F4FAFF;
-      border: 1.5px solid var(--glacier);
       overflow: hidden;
-      flex-shrink: 0;
+      border: 2px solid var(--navy);
     }
 
-    .nav-brand-img img {
+    .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .nav-brand-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--midnight);
-    }
-
-    .nav-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 26px;
-      font-size: 0.94rem;
-      color: var(--midnight-soft);
-    }
-
-    .nav-links a {
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--midnight);
-    }
-
-    .nav-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 60%, var(--lemon-deep) 100%);
-      border: 1.5px solid var(--midnight);
-      color: var(--midnight);
-      font-size: 0.9rem;
-      font-weight: 800;
-      line-height: 1;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px -2px rgba(244, 245, 0, 0.72);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .nav-cta-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px -2px rgba(244, 245, 0, 0.9);
-    }
-
-    .nav-cta-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    /* Shared Frosted White Glass Card */
-    .glass-card {
-      background: var(--card-surface);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-radius: var(--radius-card);
-      border: 1.5px solid var(--glacier-border);
-      border-top-color: #FFFFFF;
-      box-shadow: var(--shadow-card);
-      padding: 28px 20px;
-    }
-
-    .card-head {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .card-eyebrow {
+    .avatar-verified {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--lemon);
+      border: 2.5px solid var(--navy);
+      color: var(--navy);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--glacier-tint);
-      border: 1px solid rgba(168, 215, 247, 0.9);
-      color: var(--midnight);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
     }
 
-    .card-title {
-      font-size: clamp(1.38rem, 4.4vw, 1.95rem);
+    .avatar-verified svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .brand-label {
+      font-size: 0.78rem;
       font-weight: 800;
-      line-height: 1.24;
-      color: var(--midnight);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--glacier);
+      opacity: 0.9;
+    }
+
+    /* Service Pill */
+    .service-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glacier-soft);
+      border: 1px solid var(--glacier-border);
+      color: var(--text-body);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .service-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--lemon);
+      box-shadow: 0 0 10px var(--lemon);
+      flex-shrink: 0;
+    }
+
+    /* Headline — Tuned for clean 3 lines on 375–430px phones & 2 wide lines on laptop/PC */
+    .headline {
+      width: 100%;
+      max-width: 720px;
+      font-size: clamp(1.32rem, 5.1vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .headline .highlight {
+      color: var(--lemon);
+      text-shadow: 0 0 28px rgba(244, 245, 0, 0.25);
+    }
+
+    /* Sub-line */
+    .subline {
+      max-width: 520px;
+      font-size: clamp(0.95rem, 3.6vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.56;
+      color: var(--text-body);
+      margin-bottom: 30px;
     }
 
     /* =========================================================
-       SINGLE-LINE ELECTRIC LEMON CTA BUTTON
+       SINGLE-LINE HIGH-IMPACT "Contact Me" BUTTON
        ========================================================= */
+    .cta-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
     .cta-btn {
       position: relative;
       overflow: hidden;
       width: 100%;
+      max-width: 340px;
       min-height: 58px;
-      padding: 15px 26px;
+      padding: 15px 30px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 55%, var(--lemon-deep) 100%);
-      border: 1.5px solid var(--midnight);
-      color: var(--midnight);
+      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 58%, var(--lemon-deep) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      color: var(--navy);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      font-family: inherit;
-      font-size: 1.08rem;
+      gap: 11px;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       line-height: 1;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-      box-shadow: var(--shadow-cta);
+      box-shadow:
+        0 14px 38px -6px rgba(244, 245, 0, 0.56),
+        0 0 0 5px rgba(244, 245, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.2s ease,
                   filter 0.2s ease;
@@ -379,9 +358,9 @@
       position: absolute;
       top: 0;
       left: -65%;
-      width: 45%;
+      width: 44%;
       height: 100%;
-      background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.68) 50%, transparent 100%);
+      background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
       transform: skewX(-20deg);
       animation: btnShimmer 3.8s ease-in-out infinite;
       pointer-events: none;
@@ -394,31 +373,32 @@
     }
 
     .cta-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.015);
       filter: brightness(1.03);
       box-shadow:
-        0 16px 38px -2px rgba(244, 245, 0, 0.95),
-        0 6px 16px rgba(6, 27, 61, 0.16);
+        0 18px 46px -4px rgba(244, 245, 0, 0.72),
+        0 0 0 7px rgba(244, 245, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .cta-btn:active {
       transform: translateY(1px) scale(0.985);
     }
 
-    .cta-btn-wa {
-      width: 21px;
-      height: 21px;
+    .cta-icon {
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
       position: relative;
       z-index: 1;
     }
 
-    .cta-btn-label {
+    .cta-label {
       position: relative;
       z-index: 1;
     }
 
-    .cta-btn-arrow {
+    .cta-arrow {
       width: 19px;
       height: 19px;
       flex-shrink: 0;
@@ -427,209 +407,36 @@
       transition: transform 0.2s ease;
     }
 
-    .cta-btn:hover .cta-btn-arrow {
+    .cta-btn:hover .cta-arrow {
       transform: translateX(4px);
     }
 
-    /* =========================================================
-       1. HERO CARD
-       Mobile: Centered single-column card (avatar at top center)
-       Desktop (>= 860px): Spacious 2-column split inside 1000px card
-       ========================================================= */
-    .hero-card {
-      padding: 30px 20px 26px;
-    }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: center;
-      text-align: center;
-    }
-
-    .hero-profile-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-copy-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      width: 96px;
-      height: 96px;
-    }
-
-    .avatar-ring {
-      width: 100%;
-      height: 100%;
-      padding: 3.5px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--midnight) 0%, var(--glacier) 52%, var(--lemon) 100%);
-      box-shadow:
-        0 10px 26px -4px rgba(6, 27, 61, 0.22),
-        0 0 22px rgba(168, 215, 247, 0.65);
-      animation: ringRadiance 4.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes ringRadiance {
-      from {
-        transform: scale(1);
-        box-shadow:
-          0 10px 24px -4px rgba(6, 27, 61, 0.2),
-          0 0 18px rgba(168, 215, 247, 0.55);
-      }
-      to {
-        transform: scale(1.025);
-        box-shadow:
-          0 12px 28px -4px rgba(6, 27, 61, 0.26),
-          0 0 24px rgba(244, 245, 0, 0.42);
-      }
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background-color: #F4FAFF;
-      overflow: hidden;
-      border: 2px solid #FFFFFF;
-    }
-
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-verified {
-      position: absolute;
-      right: 2px;
-      bottom: 2px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background-color: var(--midnight);
-      border: 2.5px solid #FFFFFF;
-      color: var(--lemon);
+    .solo-note {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 10px rgba(6, 27, 61, 0.25);
-    }
-
-    .avatar-verified svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    /* Desktop-only caption inside the right-side profile panel */
-    .profile-panel-caption {
-      display: none;
-      margin-top: 16px;
-      text-align: center;
-    }
-
-    .profile-panel-name {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--midnight);
-      line-height: 1.2;
-    }
-
-    .profile-panel-role {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--midnight-muted);
-      margin-top: 4px;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
       gap: 7px;
-      padding: 5px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--glacier-tint);
-      border: 1.5px solid var(--glacier);
-      color: var(--midnight);
       font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      margin-bottom: 14px;
-    }
-
-    .hero-pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--midnight);
-    }
-
-    .hero-title {
-      font-size: clamp(1.38rem, 5.4vw, 2.35rem);
-      font-weight: 800;
-      line-height: 1.36;
-      color: var(--midnight);
-      text-wrap: balance;
-      margin-bottom: 12px;
-      letter-spacing: -0.012em;
-    }
-
-    .hero-title .highlight {
-      display: inline;
-      background: linear-gradient(180deg, transparent 54%, var(--lemon) 54%, var(--lemon) 94%, transparent 94%);
-      padding: 0 4px;
-      border-radius: 4px;
-      color: var(--midnight);
-    }
-
-    .hero-sub {
-      max-width: 460px;
-      font-size: clamp(0.96rem, 3.4vw, 1.14rem);
       font-weight: 700;
-      line-height: 1.58;
-      color: var(--midnight-soft);
-      margin-bottom: 24px;
+      color: var(--glacier);
+      opacity: 0.86;
+      line-height: 1.45;
     }
 
-    .hero-cta-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
+    .solo-note svg {
+      width: 16px;
+      height: 16px;
+      color: var(--lemon);
+      flex-shrink: 0;
     }
 
-    .hero-meta-line {
-      margin-top: 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--midnight-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    /* Smooth subtle entrance */
+    .fade-in {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .hero-meta-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background-color: var(--glacier);
-    }
-
-    .hero-animate {
-      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .hero-animate-2 { animation-delay: 0.07s; }
-    .hero-animate-3 { animation-delay: 0.14s; }
+    .fade-in-2 { animation-delay: 0.08s; }
+    .fade-in-3 { animation-delay: 0.16s; }
 
     @keyframes fadeUp {
       from {
@@ -643,932 +450,318 @@
     }
 
     /* =========================================================
-       2. WHAT I DO
-       ========================================================= */
-    .services-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .service-item {
-      background: rgba(232, 245, 254, 0.65);
-      border: 1px solid rgba(168, 215, 247, 0.85);
-      border-radius: var(--radius-inner);
-      padding: 20px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      text-align: left;
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .service-item:hover {
-      transform: translateY(-2px);
-      background: rgba(232, 245, 254, 0.96);
-      border-color: var(--midnight);
-    }
-
-    .service-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background-color: var(--midnight);
-      color: var(--lemon);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .service-item--ads .service-icon {
-      background-color: var(--glacier);
-      color: var(--midnight);
-    }
-
-    .service-icon svg {
-      width: 23px;
-      height: 23px;
-    }
-
-    .service-title {
-      font-size: 1.16rem;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--midnight);
-      margin-bottom: 5px;
-    }
-
-    .service-desc {
-      font-size: 0.96rem;
-      line-height: 1.62;
-      color: var(--midnight-soft);
-    }
-
-    .solo-pill-wrap {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .solo-pill {
-      padding: 11px 18px;
-      border-radius: var(--radius-pill);
-      background: rgba(244, 245, 0, 0.22);
-      border: 1.5px solid rgba(6, 27, 61, 0.22);
-      color: var(--midnight);
-      font-size: 0.9rem;
-      font-weight: 800;
-      line-height: 1.45;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-    }
-
-    .solo-pill svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      color: var(--midnight);
-    }
-
-    /* =========================================================
-       3. WHO IT'S FOR
-       ========================================================= */
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      background: #F4FAFF;
-      border: 1.5px solid var(--glacier);
-      color: var(--midnight);
-      font-size: 0.94rem;
-      font-weight: 700;
-      line-height: 1.2;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .chip svg {
-      width: 17px;
-      height: 17px;
-      color: var(--midnight-soft);
-      flex-shrink: 0;
-    }
-
-    .chip:hover {
-      transform: translateY(-2px);
-      border-color: var(--midnight);
-    }
-
-    .chip--more {
-      background-color: var(--midnight);
-      border-color: var(--midnight);
-      color: var(--lemon);
-      font-weight: 800;
-    }
-
-    /* =========================================================
-       4. HOW IT WORKS
-       ========================================================= */
-    .steps-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .step-item {
-      background: rgba(232, 245, 254, 0.62);
-      border: 1px solid rgba(168, 215, 247, 0.85);
-      border-radius: var(--radius-inner);
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .step-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--midnight);
-    }
-
-    .step-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: var(--midnight);
-      color: var(--lemon);
-      font-size: 1.08rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(6, 27, 61, 0.18);
-    }
-
-    .step-text {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.44;
-      color: var(--midnight);
-    }
-
-    /* =========================================================
-       5. FINAL CTA (Midnight Navy High-Contrast Closing Card)
-       ========================================================= */
-    .final-cta-card {
-      background:
-        radial-gradient(90% 80% at 50% 115%, rgba(244, 245, 0, 0.2) 0%, transparent 65%),
-        linear-gradient(165deg, #0A2550 0%, var(--midnight) 100%);
-      border-radius: var(--radius-card);
-      border: 1.5px solid rgba(168, 215, 247, 0.35);
-      padding: 34px 22px 30px;
-      text-align: center;
-      color: #FFFFFF;
-      box-shadow: 0 22px 50px -10px rgba(6, 27, 61, 0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .final-cta-heading {
-      max-width: 600px;
-      font-size: clamp(1.34rem, 4.8vw, 2.05rem);
-      font-weight: 800;
-      line-height: 1.36;
-      color: #FFFFFF;
-      text-wrap: balance;
-    }
-
-    .final-cta-card .cta-btn {
-      border-color: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 12px 34px -2px rgba(244, 245, 0, 0.55);
-    }
-
-    /* =========================================================
-       FOOTER & PRIVACY POLICY
+       QUIET MINIMAL FOOTER & DISCLAIMER
        ========================================================= */
     .site-footer {
-      padding: 6px 8px 4px;
-      color: var(--midnight-muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--glacier-line);
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: center;
+      gap: 6px;
     }
 
-    .footer-link {
-      color: var(--midnight);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: rgba(6, 27, 61, 0.35);
-      transition: opacity 0.2s ease;
-    }
-
-    .footer-link:hover {
-      opacity: 0.72;
-    }
-
-    .privacy-section {
-      scroll-margin-top: 24px;
-    }
-
-    .privacy-card {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--glacier-border);
-      border-radius: 20px;
-      padding: 20px 22px;
-      color: var(--midnight-muted);
-      font-size: 0.84rem;
-      line-height: 1.65;
-    }
-
-    .privacy-card h2 {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--midnight);
-      margin-bottom: 6px;
-    }
-
-    .privacy-card p + p {
-      margin-top: 6px;
-    }
-
-    /* =========================================================
-       FLOATING ROUND WHATSAPP BUTTON (visible on scroll)
-       ========================================================= */
-    .floating-wa {
-      position: fixed;
-      right: 18px;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index: 50;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 100%);
-      color: var(--midnight);
-      border: 2px solid var(--midnight);
+    .footer-row {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 28px rgba(244, 245, 0, 0.72), 0 4px 12px rgba(6, 27, 61, 0.2);
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-body);
+    }
+
+    .privacy-trigger {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--glacier);
+      font-size: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(168, 215, 247, 0.45);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .privacy-trigger:hover {
+      color: var(--lemon);
+    }
+
+    .disclaimer {
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    /* =========================================================
+       CLEAN PRIVACY POLICY MODAL (Zero Scroll Clutter)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 14, 34, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(14px) scale(0.9);
-      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
-      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
-    .floating-wa::before {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 2px solid var(--midnight);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .floating-wa.is-visible {
+    .modal-backdrop.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translateY(0) scale(1);
     }
 
-    .floating-wa.is-visible::before {
-      animation: waPulse 2.3s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--navy-surface);
+      border: 1px solid var(--glacier-border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      color: var(--text-body);
+      box-shadow: 0 24px 60px rgba(2, 8, 20, 0.65);
+      text-align: left;
     }
 
-    .floating-wa:hover {
-      transform: translateY(-2px) scale(1.06);
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .floating-wa svg {
-      width: 28px;
-      height: 28px;
-      position: relative;
-      z-index: 1;
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--white);
     }
 
-    @keyframes waPulse {
-      0% {
-        transform: scale(1);
-        opacity: 0.45;
-      }
-      70% {
-        transform: scale(1.48);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1.48);
-        opacity: 0;
-      }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--glacier-soft);
+      border: 1px solid var(--glacier-border);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* =========================================================
-       SCROLL REVEAL ANIMATION
-       ========================================================= */
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+    .modal-close:hover {
+      background: var(--lemon);
+      color: var(--navy);
+      border-color: var(--lemon);
     }
 
-    .js .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .modal-body {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-body);
     }
 
-    /* =========================================================
-       SMALL PHONES (<= 380px)
-       ========================================================= */
-    @media (max-width: 380px) {
-      .hero-card {
-        padding: 26px 16px 22px;
-        border-radius: 24px;
-      }
-
-      .glass-card {
-        padding: 24px 16px;
-        border-radius: 24px;
-      }
-
-      .cta-btn {
-        min-height: 54px;
-        font-size: 1.02rem;
-      }
+    .modal-body p + p {
+      margin-top: 10px;
     }
 
     /* =========================================================
-       TABLET BREAKPOINT (>= 720px)
+       DESKTOP & LAPTOP REFINEMENTS (>= 768px)
        ========================================================= */
-    @media (min-width: 720px) {
-      .page-shell {
-        max-width: 760px;
-        padding: 28px 24px 104px;
-        gap: 24px;
+    @media (min-width: 768px) {
+      .stage {
+        padding: 48px 32px 32px;
       }
 
-      .desktop-nav {
-        display: flex;
+      .avatar-wrap {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 12px;
       }
 
-      .glass-card {
-        padding: 36px 32px;
+      .profile-block {
+        margin-bottom: 22px;
       }
 
-      .card-head {
-        margin-bottom: 26px;
+      .service-pill {
+        font-size: 0.9rem;
+        padding: 7px 18px;
+        margin-bottom: 22px;
+      }
+
+      .headline {
+        line-height: 1.32;
+        margin-bottom: 16px;
+      }
+
+      .subline {
+        margin-bottom: 34px;
       }
 
       .cta-btn {
         width: auto;
-        min-width: 240px;
-        padding: 16px 34px;
-        font-size: 1.12rem;
+        min-width: 280px;
+        min-height: 62px;
+        padding: 16px 38px;
+        font-size: 1.18rem;
       }
 
-      .services-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .service-item {
-        flex-direction: column;
-        padding: 24px 22px;
-        gap: 14px;
-      }
-
-      .service-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 16px;
-      }
-
-      .solo-pill-wrap {
-        margin-top: 22px;
-      }
-
-      .solo-pill {
-        padding: 12px 26px;
-        font-size: 0.96rem;
-      }
-
-      .chips-wrap {
-        gap: 12px;
-      }
-
-      .chip {
-        padding: 12px 22px;
-        font-size: 1rem;
-      }
-
-      .steps-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .step-item {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 24px 22px;
-        gap: 16px;
-      }
-
-      .step-num {
-        width: 44px;
-        height: 44px;
-        font-size: 1.16rem;
-      }
-
-      .step-text {
-        font-size: 1.05rem;
-      }
-
-      .final-cta-card {
-        padding: 46px 40px;
-        gap: 26px;
+      .solo-note {
+        font-size: 0.92rem;
       }
 
       .site-footer {
-        flex-direction: row;
-        text-align: left;
-        padding: 10px 6px 4px;
-      }
-
-      .floating-wa {
-        right: 28px;
-        bottom: 28px;
-        width: 62px;
-        height: 62px;
-      }
-    }
-
-    /* =========================================================
-       LAPTOP & DESKTOP BREAKPOINT (>= 960px — max-width 1000px)
-       ========================================================= */
-    @media (min-width: 960px) {
-      .page-shell {
-        max-width: 1000px;
-        padding: 32px 24px 112px;
-        gap: 28px;
-      }
-
-      .hero-card {
-        padding: 48px 46px;
-      }
-
-      .hero-layout {
-        grid-template-columns: 1.38fr 0.72fr;
-        gap: 44px;
-        text-align: left;
-      }
-
-      /* Left column: Headline + Sub-line + Contact Me CTA */
-      .hero-copy-col {
-        grid-column: 1;
-        grid-row: 1;
-        align-items: flex-start;
-      }
-
-      /* Right column: Dedicated Frosted Profile Showcase Panel */
-      .hero-profile-col {
-        grid-column: 2;
-        grid-row: 1;
-        background: linear-gradient(160deg, rgba(229, 243, 253, 0.85) 0%, rgba(213, 236, 252, 0.55) 100%);
-        border: 1.5px solid rgba(168, 215, 247, 0.9);
-        border-radius: 24px;
-        padding: 36px 26px;
-      }
-
-      .avatar-wrap {
-        width: 132px;
-        height: 132px;
-      }
-
-      .avatar-verified {
-        width: 32px;
-        height: 32px;
-        right: 4px;
-        bottom: 4px;
-      }
-
-      .avatar-verified svg {
-        width: 16px;
-        height: 16px;
-      }
-
-      .profile-panel-caption {
-        display: block;
-      }
-
-      .hero-cta-wrap {
-        justify-content: flex-start;
-      }
-
-      .hero-meta-line {
-        display: none;
-      }
-
-      .glass-card {
-        padding: 44px 42px;
-      }
-
-      .services-grid {
-        gap: 22px;
-      }
-
-      .service-item {
-        padding: 28px 26px;
-      }
-
-      .service-title {
-        font-size: 1.28rem;
-      }
-
-      .service-desc {
-        font-size: 1.02rem;
-      }
-
-      .steps-list {
-        gap: 20px;
-      }
-
-      .step-item {
-        padding: 28px 24px;
-      }
-
-      .final-cta-card {
-        padding: 54px 48px;
+        padding: 20px 32px 26px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .ambient-glow,
-      .avatar-ring,
-      .hero-animate,
-      .cta-btn::after,
-      .floating-wa.is-visible::before {
+      .fade-in,
+      .cta-btn::after {
         animation: none !important;
       }
 
-      .js .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-
       .cta-btn,
-      .cta-btn-arrow,
-      .nav-cta-btn,
-      .service-item,
-      .chip,
-      .step-item,
-      .floating-wa {
+      .cta-arrow,
+      .modal-backdrop {
         transition: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Reusable Inline SVG Symbols -->
-  <svg class="svg-sprite" aria-hidden="true">
-    <symbol id="wa-icon" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
-    </symbol>
-    <symbol id="arrow-right" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-    </symbol>
-  </svg>
+  <div class="studio-grid" aria-hidden="true"></div>
 
-  <div class="ambient-glow" aria-hidden="true"></div>
-
-  <div class="page-shell">
-    <!-- DESKTOP / TABLET FLOATING NAVBAR (auto-hidden on mobile) -->
-    <header class="desktop-nav">
-      <a href="#top" class="nav-brand">
-        <span class="nav-brand-img">
-          <img src="profile-glacier.png" alt="Joh Solutions" width="36" height="36" decoding="async" />
-        </span>
-        <span class="nav-brand-name">Joh Solutions</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#services">What I Do</a>
-        <a href="#who">Who It’s For</a>
-        <a href="#how-it-works">How It Works</a>
-      </nav>
-
-      <a
-        class="nav-cta-btn"
-        data-whatsapp-cta
-        href="#contact"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg aria-hidden="true"><use href="#wa-icon" /></svg>
-        <span>Contact Me</span>
-        <svg aria-hidden="true"><use href="#arrow-right" /></svg>
-      </a>
-    </header>
-
-    <!-- 1. HERO CARD -->
-    <main class="glass-card hero-card" id="top">
-      <div class="hero-layout">
-        <!-- Profile Avatar (top-center on mobile, right showcase panel on laptop/PC) -->
-        <div class="hero-profile-col hero-animate">
-          <div class="avatar-wrap">
-            <div class="avatar-ring">
-              <div class="avatar-inner">
-                <img src="profile-glacier.png" alt="Joh Solutions" width="132" height="132" decoding="async" />
-              </div>
-            </div>
-            <span class="avatar-verified" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-            </span>
-          </div>
-
-          <div class="profile-panel-caption">
-            <p class="profile-panel-name">Joh Solutions</p>
-            <p class="profile-panel-role">Kerala Businesses</p>
+  <main class="stage" id="top">
+    <!-- Profile Emblem -->
+    <div class="profile-block fade-in">
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="profile-glacier.png" alt="Joh Solutions" width="96" height="96" decoding="async" />
           </div>
         </div>
-
-        <!-- Hero Copy + Primary CTA (below avatar on mobile, left column on laptop/PC) -->
-        <div class="hero-copy-col">
-          <div class="hero-pill hero-animate">
-            <span class="hero-pill-dot" aria-hidden="true"></span>
-            <span>Website Design + Meta Ads</span>
-          </div>
-
-          <h1 class="hero-title hero-animate hero-animate-2">
-            2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
-            <span class="highlight">website</span> ഉം
-            <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
-          </h1>
-
-          <p class="hero-sub hero-animate hero-animate-2">
-            Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
-          </p>
-
-          <div class="hero-cta-wrap hero-animate hero-animate-3">
-            <a
-              id="hero-wa-cta"
-              class="cta-btn"
-              data-whatsapp-cta
-              href="#contact"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="cta-btn-wa" aria-hidden="true"><use href="#wa-icon" /></svg>
-              <span class="cta-btn-label">Contact Me</span>
-              <svg class="cta-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
-            </a>
-          </div>
-
-          <div class="hero-meta-line hero-animate hero-animate-3">
-            <span>Joh Solutions</span>
-            <span class="hero-meta-dot" aria-hidden="true"></span>
-            <span>Kerala Small Businesses</span>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- 2. WHAT I DO -->
-    <section class="glass-card reveal" id="services" aria-labelledby="services-heading">
-      <div class="card-head">
-        <span class="card-eyebrow">What I Do</span>
-        <h2 class="card-title" id="services-heading">Website Design &amp; Meta Ads</h2>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-item">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="3" />
-              <line x1="3" y1="9" x2="21" y2="9" />
-              <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-              <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-              <line x1="7" y1="13.5" x2="13" y2="13.5" />
-              <line x1="7" y1="16.5" x2="17" y2="16.5" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="service-title">Website Design</h3>
-            <p class="service-desc">
-              ഏത് field-ലുള്ള business-നും അനുയോജ്യമായ professional website.
-            </p>
-          </div>
-        </article>
-
-        <article class="service-item service-item--ads">
-          <div class="service-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8a4 4 0 0 1 0 8" />
-              <path d="M21 5a8 8 0 0 1 0 14" />
-              <path d="M3 10v4a1 1 0 0 0 1 1h3l5 3V6L7 9H4a1 1 0 0 0-1 1Z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="service-title">Meta Ads</h3>
-            <p class="service-desc">
-              ശരിയായ audience-ലേക്ക് നിങ്ങളുടെ business എത്തിക്കാൻ Facebook &amp; Instagram ads.
-            </p>
-          </div>
-        </article>
-      </div>
-
-      <div class="solo-pill-wrap">
-        <div class="solo-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span class="avatar-verified" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 6 9 17l-5-5" />
           </svg>
-          <span>രണ്ടും ഒരാൾ തന്നെ - വേറെ ആളുകളെ ഏൽപ്പിക്കേണ്ട.</span>
-        </div>
+        </span>
       </div>
-    </section>
+      <span class="brand-label">Joh Solutions</span>
+    </div>
 
-    <!-- 3. WHO IT'S FOR -->
-    <section class="glass-card reveal" id="who" aria-labelledby="who-heading">
-      <div class="card-head">
-        <span class="card-eyebrow">Who It’s For</span>
-        <h2 class="card-title" id="who-heading">Businesses in Kerala</h2>
-      </div>
+    <!-- Service Pill -->
+    <div class="service-pill fade-in">
+      <span class="service-pill-dot" aria-hidden="true"></span>
+      <span>Website Design + Meta Ads</span>
+    </div>
 
-      <div class="chips-wrap" role="list">
-        <span class="chip" role="listitem">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 9 5 4h14l2 5" />
-            <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
-            <path d="M5 12v8h14v-8" />
-          </svg>
-          Shops
-        </span>
+    <!-- Headline (fits cleanly in 2–3 balanced lines on mobile, 2 lines on desktop) -->
+    <h1 class="headline fade-in fade-in-2">
+      2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
+      <span class="highlight">website</span> ഉം
+      <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
+    </h1>
 
-        <span class="chip" role="listitem">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-            <path d="M7 2v20" />
-            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-          </svg>
-          Restaurants
-        </span>
+    <!-- Sub-line -->
+    <p class="subline fade-in fade-in-2">
+      Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
+    </p>
 
-        <span class="chip" role="listitem">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="4" />
-            <path d="M12 8v8" />
-            <path d="M8 12h8" />
-          </svg>
-          Clinics
-        </span>
-
-        <span class="chip" role="listitem">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 21h18" />
-            <path d="M5 21V7l7-4 7 4v14" />
-            <path d="M9 21v-6h6v6" />
-          </svg>
-          Real Estate
-        </span>
-
-        <span class="chip" role="listitem">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 10 12 5 2 10l10 5 10-5Z" />
-            <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-          </svg>
-          Education
-        </span>
-
-        <span class="chip" role="listitem">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="7" width="18" height="13" rx="2" />
-            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-          </svg>
-          Services
-        </span>
-
-        <span class="chip chip--more" role="listitem">+ കൂടുതൽ</span>
-      </div>
-    </section>
-
-    <!-- 4. HOW IT WORKS -->
-    <section class="glass-card reveal" id="how-it-works" aria-labelledby="how-heading">
-      <div class="card-head">
-        <span class="card-eyebrow">How It Works</span>
-        <h2 class="card-title" id="how-heading">3 Simple Steps</h2>
-      </div>
-
-      <ol class="steps-list">
-        <li class="step-item">
-          <span class="step-num" aria-hidden="true">1</span>
-          <p class="step-text">WhatsApp-ൽ message അയക്കൂ</p>
-        </li>
-
-        <li class="step-item">
-          <span class="step-num" aria-hidden="true">2</span>
-          <p class="step-text">നിങ്ങളുടെ business-നെ പറ്റി പറയൂ</p>
-        </li>
-
-        <li class="step-item">
-          <span class="step-num" aria-hidden="true">3</span>
-          <p class="step-text">Website-ഉം ads-ഉം തുടങ്ങാം</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 5. FINAL CTA -->
-    <section class="final-cta-card reveal" id="contact" aria-labelledby="cta-heading">
-      <h2 class="final-cta-heading" id="cta-heading">
-        താൽപ്പര്യമുണ്ടെങ്കിൽ ഇപ്പോൾ തന്നെ contact ചെയ്യൂ
-      </h2>
-
+    <!-- Single-Line Contact Me CTA -->
+    <div class="cta-wrap fade-in fade-in-3">
       <a
+        id="wa-cta"
         class="cta-btn"
         data-whatsapp-cta
-        href="#contact"
+        href="#top"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <svg class="cta-btn-wa" aria-hidden="true"><use href="#wa-icon" /></svg>
-        <span class="cta-btn-label">Contact Me</span>
-        <svg class="cta-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
+        <svg class="cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+        </svg>
+        <span class="cta-label">Contact Me</span>
+        <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       </a>
-    </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <p>&copy; 2027 Joh Solutions</p>
-      <a class="footer-link" href="#privacy">Privacy Policy</a>
-    </footer>
+      <p class="solo-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        <span>രണ്ടും ഒരാൾ തന്നെ - വേറെ ആളുകളെ ഏൽപ്പിക്കേണ്ട.</span>
+      </p>
+    </div>
+  </main>
 
-    <!-- SHORT PLACEHOLDER PRIVACY POLICY -->
-    <section class="privacy-section" id="privacy" aria-labelledby="privacy-heading">
-      <div class="privacy-card">
-        <h2 id="privacy-heading">Privacy Policy (Placeholder)</h2>
+  <!-- Minimal Footer & Disclaimer -->
+  <footer class="site-footer">
+    <div class="footer-row">
+      <span>&copy; 2027 Joh Solutions</span>
+      <span aria-hidden="true">&middot;</span>
+      <button type="button" class="privacy-trigger" id="open-privacy">Privacy Policy</button>
+    </div>
+    <p class="disclaimer">
+      Independent Website Design &amp; Meta Ads service. Not affiliated with Meta Platforms, Inc. or WhatsApp LLC.
+    </p>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div
+    class="modal-backdrop"
+    id="privacy"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="privacy-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="privacy-title">Privacy Policy</h2>
+        <button type="button" class="modal-close" id="close-privacy" aria-label="Close privacy policy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
         <p>
           This page is operated by Joh Solutions. We do not collect personal details through forms on this page.
-          When you tap a WhatsApp button, you are redirected to WhatsApp where your message and phone number are shared directly with us to discuss your website or advertising inquiry.
+          When you tap Contact Me, you are redirected to WhatsApp where your message and phone number are shared directly with us to discuss your website or advertising inquiry.
         </p>
         <p>
-          If Meta Pixel is enabled on this site, Meta may collect anonymous browsing and button-click events to measure ad performance in accordance with Meta’s privacy policy. You can contact Joh Solutions on WhatsApp anytime to request deletion of your inquiry details.
+          If Meta Pixel is enabled on this site, Meta may collect anonymous page-view and button-click events to measure ad performance in accordance with Meta’s privacy policy. You can message Joh Solutions on WhatsApp anytime to request deletion of your inquiry details.
         </p>
       </div>
-    </section>
+    </div>
   </div>
-
-  <!-- FLOATING WHATSAPP BUTTON (visible on scroll) -->
-  <a
-    id="floating-wa"
-    class="floating-wa"
-    data-whatsapp-cta
-    href="#contact"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contact Me on WhatsApp"
-  >
-    <svg aria-hidden="true"><use href="#wa-icon" /></svg>
-  </a>
 
   <script>
     (function () {
       'use strict';
 
-      // Build WhatsApp URL from the top-of-file constants
+      // Build WhatsApp URL from the single top-of-file config
       const cleanNumber = String(WHATSAPP_NUMBER).replace(/[^\dA-Za-z]/g, '');
       const whatsappUrl =
         'https://wa.me/' +
@@ -1576,7 +769,6 @@
         '?text=' +
         encodeURIComponent(WHATSAPP_MESSAGE);
 
-      // Apply WhatsApp URL & Meta Pixel Contact tracking to every WhatsApp CTA
       const waButtons = document.querySelectorAll('[data-whatsapp-cta]');
       waButtons.forEach(function (btn) {
         btn.setAttribute('href', whatsappUrl);
@@ -1587,45 +779,44 @@
         });
       });
 
-      // Show floating WhatsApp button on scroll (once hero CTA scrolls out of view)
-      const floatingBtn = document.getElementById('floating-wa');
-      const heroCta = document.getElementById('hero-wa-cta');
+      // Clean Privacy Policy modal toggle (also supports #privacy URL hash)
+      const modal = document.getElementById('privacy');
+      const openBtn = document.getElementById('open-privacy');
+      const closeBtn = document.getElementById('close-privacy');
 
-      function updateFloatingButton() {
-        if (!floatingBtn) return;
-        const scrolledPastHero = heroCta
-          ? heroCta.getBoundingClientRect().bottom < 20
-          : window.scrollY > 220;
-        const shouldShow = scrolledPastHero || window.scrollY > 260;
-        floatingBtn.classList.toggle('is-visible', shouldShow);
+      function setModalOpen(open) {
+        if (!modal) return;
+        modal.classList.toggle('is-open', open);
+        modal.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open && closeBtn) closeBtn.focus();
       }
 
-      window.addEventListener('scroll', updateFloatingButton, { passive: true });
-      window.addEventListener('resize', updateFloatingButton, { passive: true });
-      updateFloatingButton();
-
-      // Subtle fade-up animation on scroll
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          function (entries, obs) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
-        );
-
-        revealEls.forEach(function (el) {
-          observer.observe(el);
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          setModalOpen(true);
         });
-      } else {
-        revealEls.forEach(function (el) {
-          el.classList.add('is-visible');
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          setModalOpen(false);
         });
+      }
+
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) setModalOpen(false);
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+          setModalOpen(false);
+        }
+      });
+
+      if (window.location.hash === '#privacy') {
+        setModalOpen(true);
       }
     })();
   </script>
