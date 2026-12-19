@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#061B3D" />
 
   <!-- =========================================================
-       QUICK SETUP — UPDATE THESE PLACEHOLDERS BEFORE LAUNCH:
-       1. WHATSAPP_NUMBER     -> Edit the constant right below
-       2. YOUR_META_PIXEL_ID  -> Uncomment Meta Pixel block below
-       (Previous Coral theme is safely saved in: theme-coral.html)
+       QUICK SETUP:
+       - WHATSAPP_NUMBER is set below (918891557858)
+       - Uncomment Meta Pixel block below & set YOUR_META_PIXEL_ID
+       - Previous Coral theme backup is stored in: theme-coral.html
        ========================================================= -->
 
   <title>Website Design &amp; Meta Ads for Kerala Businesses | Joh Solutions</title>
@@ -18,7 +18,7 @@
     content="Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും. Kerala-യിലെ small businesses-ന് അനുയോജ്യമായ professional website design, Facebook & Instagram ads — Joh Solutions."
   />
 
-  <!-- Profile Favicon & Touch Icon -->
+  <!-- Favicon & Touch Icon -->
   <link rel="icon" type="image/png" href="profile-glacier.png" />
   <link rel="apple-touch-icon" href="profile-glacier.png" />
 
@@ -32,7 +32,7 @@
     content="2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന് website ഉം advertising-ഉം ഇല്ലേ? Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും."
   />
   <meta property="og:image" content="profile-glacier.png" />
-  <!-- Optional: replace og:url & og:image with full https:// URLs once deployed
+  <!-- Optional: replace with full https:// URLs once deployed on a custom domain
   <meta property="og:url" content="https://yourdomain.com/" />
   <meta property="og:image" content="https://yourdomain.com/profile-glacier.png" />
   -->
@@ -49,8 +49,7 @@
        WHATSAPP CONFIG (SINGLE SOURCE OF TRUTH)
        ========================================================= -->
   <script>
-    // PLACEHOLDER: Replace with your WhatsApp number (country code + 10 digits, e.g. '919876543210')
-    const WHATSAPP_NUMBER = '91XXXXXXXXXX';
+    const WHATSAPP_NUMBER = '918891557858';
     const WHATSAPP_MESSAGE = 'Hi, I want a website and Meta Ads';
 
     // Progressive enhancement flag for scroll reveal animations
@@ -61,7 +60,7 @@
        META PIXEL BASE CODE (PLACEHOLDER)
        Uncomment this block and replace YOUR_META_PIXEL_ID with
        your actual Meta Pixel ID. WhatsApp clicks automatically
-       fire fbq('track', 'Contact') once this is enabled.
+       fire fbq('track', 'Contact') once enabled.
        =========================================================
   <script>
     !function(f,b,e,v,n,t,s)
@@ -88,29 +87,30 @@
 
   <style>
     :root {
-      /* Reference Palette: Glacier Blue + Midnight Navy + Electric Lemon Yellow */
-      --glacier: #A8D7F7;
-      --glacier-soft: rgba(168, 215, 247, 0.14);
-      --glacier-border: rgba(168, 215, 247, 0.24);
-      --glacier-border-strong: rgba(168, 215, 247, 0.48);
+      /* Palette: Midnight Navy + Glacier Blue + Electric Lemon Yellow */
+      --navy-950: #04122B;
+      --navy-900: #061B3D;
+      --navy-850: #09224B;
+      --navy-800: #0D2A5C;
 
-      --midnight: #061B3D;
-      --midnight-deep: #04122A;
-      --midnight-card: #0B254F;
-      --midnight-elevated: #103063;
+      --glacier: #A8D7F7;
+      --glacier-10: rgba(168, 215, 247, 0.1);
+      --glacier-15: rgba(168, 215, 247, 0.16);
+      --glacier-25: rgba(168, 215, 247, 0.25);
+      --glacier-45: rgba(168, 215, 247, 0.45);
 
       --lemon: #F4F500;
       --lemon-bright: #FAFF38;
-      --lemon-lip: #B8BA00;
-      --lemon-glow: rgba(244, 245, 0, 0.38);
+      --lemon-lip: #B6B800;
+      --lemon-glow: rgba(244, 245, 0, 0.36);
 
-      --text-white: #F6FBFF;
-      --text-muted: rgba(226, 242, 255, 0.84);
-      --text-subtle: rgba(168, 215, 247, 0.72);
+      --text-primary: #FFFFFF;
+      --text-body: #D2E8FA;
+      --text-muted: rgba(168, 215, 247, 0.72);
 
       --radius-card: 24px;
       --radius-pill: 999px;
-      --max-width: 1000px;
+      --container-max: 1000px;
     }
 
     *,
@@ -121,7 +121,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--midnight-deep);
+      background-color: var(--navy-950);
       -webkit-text-size-adjust: 100%;
     }
 
@@ -130,16 +130,14 @@
       min-height: 100vh;
       font-family: 'Baloo Chettan 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
       font-weight: 700;
-      color: var(--text-white);
+      color: var(--text-primary);
       background:
-        radial-gradient(95% 55% at 88% 4%, rgba(168, 215, 247, 0.2) 0%, rgba(6, 27, 61, 0) 58%),
-        radial-gradient(75% 45% at 12% 38%, rgba(244, 245, 0, 0.06) 0%, rgba(6, 27, 61, 0) 60%),
-        linear-gradient(180deg, var(--midnight) 0%, #051633 52%, var(--midnight-deep) 100%);
-      line-height: 1.55;
+        radial-gradient(85% 42% at 50% 0%, rgba(168, 215, 247, 0.17) 0%, rgba(6, 27, 61, 0) 70%),
+        linear-gradient(180deg, var(--navy-900) 0%, #051634 45%, var(--navy-950) 100%);
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      position: relative;
     }
 
     .svg-sprite {
@@ -147,52 +145,6 @@
       width: 0;
       height: 0;
       overflow: hidden;
-    }
-
-    /* Subtle Glacier Blue & Lemon ambient backdrop */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .ambient-bg::before {
-      content: "";
-      position: absolute;
-      width: 440px;
-      height: 440px;
-      top: -160px;
-      right: -120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(168, 215, 247, 0.24) 0%, rgba(168, 215, 247, 0) 70%);
-      filter: blur(50px);
-    }
-
-    .ambient-bg::after {
-      content: "";
-      position: absolute;
-      width: 380px;
-      height: 280px;
-      left: -100px;
-      bottom: -80px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(244, 245, 0, 0.12) 0%, rgba(244, 245, 0, 0) 70%);
-      filter: blur(55px);
-    }
-
-    .page-wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    section {
-      padding: 40px 0;
     }
 
     h1, h2, h3, p {
@@ -210,15 +162,75 @@
       outline-offset: 3px;
     }
 
+    /* Unified layout container */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Consistent section rhythm & subtle architectural dividers */
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--glacier-10);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--glacier);
+      margin-bottom: 8px;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: "";
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--lemon);
+      opacity: 0.85;
+    }
+
+    .section-title {
+      font-size: clamp(1.62rem, 5.4vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
     /* =========================================================
-       TOP BAR — Bold Electric Lemon Quick-CTA (reference style)
+       STICKY NAVBAR — Clean Developer Brand Placement
        ========================================================= */
-    .site-header {
-      padding: 18px 0 8px;
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 27, 61, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glacier-15);
+    }
+
+    .navbar-inner {
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand {
@@ -229,23 +241,23 @@
     }
 
     .brand-avatar {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background-color: #F4FAFF;
-      border: 2px solid var(--glacier);
-      box-shadow: 0 0 0 3px rgba(168, 215, 247, 0.18), 0 8px 20px rgba(4, 18, 42, 0.5);
+      border: 2px solid var(--glacier-45);
       overflow: hidden;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 14px rgba(4, 18, 43, 0.45);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .brand:hover .brand-avatar {
-      transform: scale(1.04);
       border-color: var(--lemon);
+      transform: scale(1.04);
     }
 
     .brand-avatar img {
@@ -255,21 +267,21 @@
       display: block;
     }
 
-    .brand-text {
+    .brand-copy {
       display: flex;
       flex-direction: column;
       line-height: 1.1;
     }
 
     .brand-name {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--text-white);
+      color: var(--text-primary);
       letter-spacing: -0.01em;
     }
 
-    .brand-sub {
-      font-size: 0.68rem;
+    .brand-tagline {
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -277,96 +289,58 @@
       margin-top: 2px;
     }
 
-    .header-nav {
+    .nav-links {
       display: none;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       font-size: 0.94rem;
-      color: var(--text-muted);
+      color: var(--text-body);
     }
 
-    .header-nav a {
+    .nav-links a {
       transition: color 0.2s ease;
     }
 
-    .header-nav a:hover {
+    .nav-links a:hover {
       color: var(--lemon);
     }
 
-    /* Reference-inspired vivid Electric Lemon header action pill */
-    .header-cta {
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: var(--radius-pill);
       background-color: var(--lemon);
-      color: var(--midnight);
+      color: var(--navy-900);
       font-size: 0.88rem;
       font-weight: 800;
       line-height: 1.1;
       flex-shrink: 0;
-      box-shadow: 0 3px 0 var(--lemon-lip), 0 8px 22px rgba(244, 245, 0, 0.28);
+      box-shadow: 0 3px 0 var(--lemon-lip), 0 8px 20px rgba(244, 245, 0, 0.25);
       transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .header-cta:hover {
+    .nav-cta:hover {
       background-color: var(--lemon-bright);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 0 var(--lemon-lip), 0 12px 26px rgba(244, 245, 0, 0.42);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--lemon-lip), 0 10px 24px rgba(244, 245, 0, 0.38);
     }
 
-    .header-cta:active {
+    .nav-cta:active {
       transform: translateY(1px);
-      box-shadow: 0 1px 0 var(--lemon-lip), 0 4px 12px rgba(244, 245, 0, 0.25);
+      box-shadow: 0 1px 0 var(--lemon-lip);
     }
 
-    .header-cta svg {
+    .nav-cta svg {
       width: 15px;
       height: 15px;
       flex-shrink: 0;
     }
 
     /* =========================================================
-       SHARED SECTION HEADERS
-       ========================================================= */
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--glacier);
-      margin-bottom: 6px;
-    }
-
-    .section-eyebrow::before {
-      content: "";
-      width: 18px;
-      height: 3px;
-      border-radius: 3px;
-      background-color: var(--lemon);
-    }
-
-    .section-title {
-      font-size: clamp(1.58rem, 5.4vw, 2.3rem);
-      font-weight: 800;
-      line-height: 1.24;
-      color: var(--text-white);
-      letter-spacing: -0.01em;
-    }
-
-    /* =========================================================
-       HIGH-CONVERSION WHATSAPP CTA BUTTON (STAR ELEMENT)
-       Electric Lemon Yellow (#F4F500) + Midnight Navy (#061B3D)
-       15.8:1 contrast, 3D tactile press, sheen sweep & arrow cue
+       PRIMARY WHATSAPP CTA BUTTON (HIGH-CONVERSION FOCAL POINT)
        ========================================================= */
     .wa-btn {
       position: relative;
@@ -376,21 +350,21 @@
       justify-content: center;
       gap: 12px;
       width: 100%;
-      max-width: 390px;
-      min-height: 64px;
-      padding: 14px 24px 14px 16px;
+      max-width: 380px;
+      min-height: 62px;
+      padding: 13px 24px 13px 14px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 58%, #E6E800 100%);
-      color: var(--midnight);
+      background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 56%, #E4E600 100%);
+      color: var(--navy-900);
       font-family: inherit;
-      font-size: 1.16rem;
+      font-size: 1.14rem;
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.2;
       text-align: center;
       border: 2px solid rgba(255, 255, 255, 0.55);
       box-shadow:
         0 5px 0 var(--lemon-lip),
-        0 14px 36px var(--lemon-glow),
+        0 14px 34px var(--lemon-glow),
         0 0 0 6px rgba(244, 245, 0, 0.1);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.2s ease,
@@ -399,27 +373,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Soft light gleam sweeping gently across button to attract clicks */
+    /* Clean periodic sheen sweep to draw the eye to the CTA */
     .wa-btn::after {
       content: "";
       position: absolute;
       top: -20%;
       left: -60%;
-      width: 42%;
+      width: 40%;
       height: 140%;
-      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.62) 50%, transparent 100%);
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
       transform: skewX(-18deg);
-      animation: ctaSheen 3.8s ease-in-out infinite;
+      animation: ctaSheen 4s ease-in-out infinite;
       pointer-events: none;
     }
 
     @keyframes ctaSheen {
-      0%, 62% {
-        left: -60%;
-      }
-      100% {
-        left: 130%;
-      }
+      0%, 64% { left: -60%; }
+      100% { left: 130%; }
     }
 
     .wa-btn:hover {
@@ -427,7 +397,7 @@
       filter: brightness(1.03);
       box-shadow:
         0 7px 0 var(--lemon-lip),
-        0 20px 46px rgba(244, 245, 0, 0.52),
+        0 20px 46px rgba(244, 245, 0, 0.5),
         0 0 0 8px rgba(244, 245, 0, 0.16);
     }
 
@@ -435,29 +405,27 @@
       transform: translateY(3px) scale(0.99);
       box-shadow:
         0 2px 0 var(--lemon-lip),
-        0 8px 20px rgba(244, 245, 0, 0.32),
-        0 0 0 4px rgba(244, 245, 0, 0.14);
+        0 8px 18px rgba(244, 245, 0, 0.3);
     }
 
-    .wa-btn-badge {
+    .wa-btn-icon {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background-color: var(--midnight);
+      background-color: var(--navy-900);
       color: var(--lemon);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(6, 27, 61, 0.32);
     }
 
-    .wa-btn-badge svg {
-      width: 21px;
-      height: 21px;
+    .wa-btn-icon svg {
+      width: 20px;
+      height: 20px;
     }
 
-    .wa-btn-label {
+    .wa-btn-text {
       position: relative;
       z-index: 1;
     }
@@ -466,107 +434,48 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
-      transition: transform 0.2s ease;
       position: relative;
       z-index: 1;
+      transition: transform 0.2s ease;
     }
 
     .wa-btn:hover .wa-btn-arrow {
       transform: translateX(4px);
     }
 
-    /* Subtle secondary outline button (stays visually quiet next to yellow CTA) */
-    .ghost-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 54px;
-      padding: 12px 22px;
-      border-radius: var(--radius-pill);
-      background: rgba(168, 215, 247, 0.08);
-      border: 1.5px solid var(--glacier-border);
-      color: var(--glacier);
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 800;
-      line-height: 1.2;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .ghost-btn:hover {
-      background: rgba(168, 215, 247, 0.16);
-      border-color: var(--glacier);
-      color: var(--text-white);
-      transform: translateY(-1px);
-    }
-
     /* =========================================================
-       1. HERO SECTION — Glacier Blue Glow + Bold Lemon Highlights
+       1. HERO — Open, Centered, Breathable Editorial Layout
        ========================================================= */
-    .hero-section {
-      padding: 14px 0 36px;
-    }
-
-    .hero-frame {
+    .hero {
+      padding: 52px 0 68px;
+      text-align: center;
       position: relative;
-      border-radius: 28px;
-      background:
-        radial-gradient(85% 65% at 88% 12%, rgba(168, 215, 247, 0.22) 0%, rgba(168, 215, 247, 0.04) 48%, rgba(6, 27, 61, 0) 76%),
-        radial-gradient(65% 55% at 15% 100%, rgba(244, 245, 0, 0.12) 0%, rgba(6, 27, 61, 0) 68%),
-        linear-gradient(155deg, rgba(13, 41, 88, 0.94) 0%, rgba(6, 27, 61, 0.98) 65%, rgba(4, 18, 42, 0.99) 100%);
-      border: 1.5px solid var(--glacier-border);
-      padding: 30px 20px 34px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(3, 12, 29, 0.62);
     }
 
-    .hero-frame::after {
-      content: "";
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: -1px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, var(--lemon) 35%, var(--glacier) 72%, transparent 100%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .hero-copy {
+    .hero-inner {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 15px;
+      gap: 9px;
+      padding: 8px 18px;
       border-radius: var(--radius-pill);
-      background: rgba(168, 215, 247, 0.13);
-      border: 1px solid var(--glacier-border-strong);
+      background: var(--glacier-10);
+      border: 1px solid var(--glacier-25);
       color: var(--glacier);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 800;
       letter-spacing: 0.01em;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .hero-pill-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background-color: var(--lemon);
       box-shadow: 0 0 12px var(--lemon);
@@ -574,100 +483,40 @@
     }
 
     .hero-title {
-      font-size: clamp(1.82rem, 6.3vw, 3.05rem);
+      max-width: 840px;
+      font-size: clamp(1.92rem, 6.4vw, 3.45rem);
       font-weight: 800;
-      line-height: 1.34;
-      color: var(--text-white);
-      margin-bottom: 16px;
-      letter-spacing: -0.01em;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
     }
 
-    /* Bold Electric Lemon highlighter blocks inspired by the reference graphic */
     .hero-title .highlight {
-      display: inline-block;
-      background-color: var(--lemon);
-      color: var(--midnight);
-      padding: 0 10px 2px;
-      margin: 2px 3px 2px 1px;
-      border-radius: 10px;
-      line-height: 1.18;
-      transform: rotate(-1deg);
-      box-shadow: 0 6px 20px rgba(244, 245, 0, 0.26);
+      color: var(--lemon);
+      text-decoration: underline;
+      text-decoration-color: rgba(244, 245, 0, 0.45);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
     }
 
     .hero-sub {
-      max-width: 530px;
-      font-size: clamp(1.03rem, 3.8vw, 1.25rem);
+      max-width: 580px;
+      font-size: clamp(1.06rem, 3.8vw, 1.32rem);
       font-weight: 700;
-      line-height: 1.56;
-      color: var(--glacier);
-      margin-bottom: 26px;
+      line-height: 1.6;
+      color: var(--text-body);
+      margin-bottom: 34px;
     }
 
-    .hero-actions {
+    .hero-cta-wrap {
       width: 100%;
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 13px;
-    }
-
-    .hero-actions .wa-btn,
-    .hero-actions .ghost-btn {
-      max-width: none;
-    }
-
-    /* Desktop Profile Visual Emblem (Glacier Blue + Electric Lemon) */
-    .hero-visual {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .hero-orb-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 330px;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
       justify-content: center;
     }
 
-    .hero-orb-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      filter: drop-shadow(0 24px 38px rgba(4, 14, 34, 0.72));
-    }
-
-    .hero-profile-badge {
-      position: absolute;
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      background-color: #F4FAFF;
-      border: 3.5px solid var(--lemon);
-      box-shadow:
-        0 0 0 9px rgba(168, 215, 247, 0.16),
-        0 20px 44px rgba(4, 14, 34, 0.65);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-profile-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Fast entrance animation for Hero */
     .hero-animate {
-      animation: fadeUpHero 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeUpHero 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .hero-animate-2 { animation-delay: 0.07s; }
@@ -686,68 +535,55 @@
     }
 
     /* =========================================================
-       2. WHAT I DO
+       2. WHAT I DO — Clean 2-Card Architecture + Centered Tag
        ========================================================= */
     .services-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
     }
 
     .service-card {
-      background: linear-gradient(160deg, rgba(16, 48, 99, 0.72) 0%, rgba(11, 37, 79, 0.94) 100%);
-      border: 1.5px solid var(--glacier-border);
+      background: linear-gradient(165deg, rgba(13, 42, 92, 0.72) 0%, rgba(9, 34, 75, 0.94) 100%);
+      border: 1px solid var(--glacier-25);
       border-radius: var(--radius-card);
-      padding: 26px 22px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       position: relative;
       overflow: hidden;
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .service-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 24px;
-      right: 24px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--glacier), transparent);
-      opacity: 0.7;
-    }
-
-    .service-card--ads::before {
-      background: linear-gradient(90deg, transparent, var(--lemon), transparent);
-      opacity: 0.75;
-    }
-
     .service-card:hover {
       border-color: var(--glacier);
       transform: translateY(-3px);
-      box-shadow: 0 20px 42px rgba(4, 14, 34, 0.52);
+      box-shadow: 0 20px 44px rgba(4, 18, 43, 0.52);
     }
 
-    .service-card--ads:hover {
-      border-color: rgba(244, 245, 0, 0.65);
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .service-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(168, 215, 247, 0.16);
-      border: 1px solid rgba(168, 215, 247, 0.4);
+      background: var(--glacier-15);
+      border: 1px solid var(--glacier-25);
       color: var(--glacier);
     }
 
     .service-card--ads .service-icon {
-      background: rgba(244, 245, 0, 0.14);
-      border-color: rgba(244, 245, 0, 0.45);
+      background: rgba(244, 245, 0, 0.12);
+      border-color: rgba(244, 245, 0, 0.35);
       color: var(--lemon);
     }
 
@@ -756,37 +592,46 @@
       height: 26px;
     }
 
-    .service-title {
-      font-size: 1.38rem;
+    .service-index {
+      font-size: 0.85rem;
       font-weight: 800;
-      line-height: 1.25;
-      color: var(--text-white);
-    }
-
-    .service-desc {
-      font-size: 1.04rem;
-      line-height: 1.62;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
+    .service-title {
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .service-desc {
+      font-size: 1.05rem;
+      line-height: 1.68;
+      color: var(--text-body);
+    }
+
     .solo-tag-wrap {
-      margin-top: 18px;
+      margin-top: 24px;
       display: flex;
-      justify-content: flex-start;
+      justify-content: center;
     }
 
     .solo-tag {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      padding: 13px 20px;
+      padding: 13px 22px;
       border-radius: 20px;
-      background: rgba(168, 215, 247, 0.12);
-      border: 1.5px solid var(--glacier-border-strong);
-      color: var(--text-white);
+      background: var(--glacier-10);
+      border: 1px solid var(--glacier-25);
+      color: var(--text-primary);
       font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.45;
+      text-align: center;
       max-width: 100%;
     }
 
@@ -798,24 +643,27 @@
     }
 
     /* =========================================================
-       3. WHO IT'S FOR
+       3. WHO IT'S FOR — Balanced Centered Chip Cloud
        ========================================================= */
     .chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      justify-content: center;
+      gap: 11px;
+      max-width: 760px;
+      margin: 0 auto;
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
+      gap: 9px;
+      padding: 11px 19px;
       border-radius: var(--radius-pill);
-      background: rgba(11, 37, 79, 0.9);
-      border: 1.5px solid var(--glacier-border);
-      color: var(--text-white);
-      font-size: 0.96rem;
+      background: var(--navy-850);
+      border: 1px solid var(--glacier-25);
+      color: var(--text-primary);
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.25;
       transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
@@ -830,25 +678,24 @@
 
     .chip:hover {
       border-color: var(--glacier);
-      background: rgba(16, 48, 99, 0.96);
+      background: var(--navy-800);
       transform: translateY(-2px);
     }
 
-    /* Glacier Blue standout chip (keeps Lemon strictly dominant for CTAs) */
     .chip--more {
       background-color: var(--glacier);
       border-color: var(--glacier);
-      color: var(--midnight);
+      color: var(--navy-900);
       font-weight: 800;
     }
 
     .chip--more:hover {
-      background-color: #BFE2FA;
-      border-color: #BFE2FA;
+      background-color: #C2E4FA;
+      border-color: #C2E4FA;
     }
 
     /* =========================================================
-       4. HOW IT WORKS
+       4. HOW IT WORKS — Clean Connected Step Cards
        ========================================================= */
     .steps-grid {
       display: grid;
@@ -857,126 +704,136 @@
       list-style: none;
       margin: 0;
       padding: 0;
+      position: relative;
     }
 
     .step-card {
-      background: linear-gradient(160deg, rgba(11, 37, 79, 0.92) 0%, rgba(6, 27, 61, 0.98) 100%);
-      border: 1.5px solid var(--glacier-border);
+      background: linear-gradient(165deg, rgba(13, 42, 92, 0.65) 0%, rgba(9, 34, 75, 0.94) 100%);
+      border: 1px solid var(--glacier-25);
       border-radius: var(--radius-card);
-      padding: 20px 22px;
+      padding: 22px 24px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
     .step-card:hover {
-      border-color: var(--lemon);
+      border-color: rgba(244, 245, 0, 0.55);
       transform: translateY(-2px);
     }
 
     .step-num {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background-color: var(--lemon);
-      color: var(--midnight);
-      font-size: 1.28rem;
+      color: var(--navy-900);
+      font-size: 1.24rem;
       font-weight: 800;
-      box-shadow: 0 6px 20px rgba(244, 245, 0, 0.3);
+      box-shadow: 0 6px 18px rgba(244, 245, 0, 0.26);
     }
 
     .step-text {
       font-size: 1.08rem;
       font-weight: 800;
-      line-height: 1.45;
-      color: var(--text-white);
+      line-height: 1.48;
+      color: var(--text-primary);
     }
 
     /* =========================================================
-       5. FINAL CTA — High-Contrast Conversion Card
+       5. FINAL CTA — Focused Spotlight Closing Section
        ========================================================= */
-    .final-cta-section {
-      padding-top: 30px;
-      padding-bottom: 42px;
+    .cta-section {
+      padding: 48px 0 64px;
+      border-top: 1px solid var(--glacier-10);
     }
 
     .cta-box {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(80% 90% at 50% 108%, rgba(244, 245, 0, 0.22) 0%, rgba(244, 245, 0, 0.04) 48%, rgba(6, 27, 61, 0) 76%),
-        radial-gradient(75% 65% at 50% 0%, rgba(168, 215, 247, 0.18) 0%, rgba(6, 27, 61, 0) 65%),
-        linear-gradient(160deg, var(--midnight-card) 0%, var(--midnight) 100%);
-      border: 1.5px solid var(--glacier-border-strong);
+        radial-gradient(80% 90% at 50% 110%, rgba(244, 245, 0, 0.2) 0%, rgba(244, 245, 0, 0.03) 48%, rgba(6, 27, 61, 0) 76%),
+        radial-gradient(75% 65% at 50% 0%, rgba(168, 215, 247, 0.16) 0%, rgba(6, 27, 61, 0) 65%),
+        var(--navy-850);
+      border: 1px solid var(--glacier-25);
       border-radius: 28px;
-      padding: 40px 22px;
+      padding: 46px 24px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
-      box-shadow: 0 24px 56px rgba(3, 12, 29, 0.58);
+      gap: 28px;
+      box-shadow: 0 24px 56px rgba(4, 18, 43, 0.52);
     }
 
     .cta-box::after {
       content: "";
       position: absolute;
-      left: 14%;
-      right: 14%;
+      left: 18%;
+      right: 18%;
       bottom: -1px;
       height: 3px;
       background: linear-gradient(90deg, transparent, var(--lemon), transparent);
     }
 
-    .cta-avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background-color: #F4FAFF;
-      border: 3px solid var(--lemon);
-      box-shadow: 0 0 0 6px rgba(244, 245, 0, 0.16), 0 12px 28px rgba(4, 14, 34, 0.52);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .cta-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .cta-heading {
       max-width: 620px;
-      font-size: clamp(1.5rem, 5.5vw, 2.35rem);
+      font-size: clamp(1.55rem, 5.6vw, 2.45rem);
       font-weight: 800;
       line-height: 1.35;
-      color: var(--text-white);
+      color: var(--text-primary);
     }
 
     /* =========================================================
        FOOTER & PRIVACY POLICY
        ========================================================= */
     .site-footer {
-      border-top: 1px solid var(--glacier-border);
-      padding: 26px 0;
+      border-top: 1px solid var(--glacier-15);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
       text-align: center;
-      color: var(--text-subtle);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
       font-size: 0.94rem;
+    }
+
+    .footer-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #F4FAFF;
+      border: 1.5px solid var(--glacier-45);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .footer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .footer-link {
       color: var(--glacier);
+      font-size: 0.94rem;
       text-decoration: underline;
       text-underline-offset: 4px;
       text-decoration-color: rgba(168, 215, 247, 0.45);
@@ -988,22 +845,22 @@
     }
 
     .privacy-section {
-      padding: 10px 0 100px;
-      scroll-margin-top: 24px;
+      padding: 8px 0 104px;
+      scroll-margin-top: 84px;
     }
 
     .privacy-card {
-      background: rgba(11, 37, 79, 0.55);
-      border: 1px solid var(--glacier-border);
+      background: rgba(9, 34, 75, 0.5);
+      border: 1px solid var(--glacier-15);
       border-radius: 20px;
-      padding: 22px;
-      color: var(--text-subtle);
+      padding: 22px 24px;
+      color: var(--text-muted);
       font-size: 0.88rem;
-      line-height: 1.65;
+      line-height: 1.68;
     }
 
     .privacy-card h2 {
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--glacier);
       margin-bottom: 8px;
@@ -1021,16 +878,16 @@
       right: 18px;
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       z-index: 50;
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: linear-gradient(180deg, var(--lemon-bright) 0%, var(--lemon) 100%);
-      color: var(--midnight);
+      color: var(--navy-900);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid var(--midnight);
-      box-shadow: 0 10px 30px rgba(244, 245, 0, 0.5), 0 0 0 3px rgba(244, 245, 0, 0.28);
+      border: 2.5px solid var(--navy-900);
+      box-shadow: 0 10px 28px rgba(244, 245, 0, 0.48), 0 0 0 3px rgba(244, 245, 0, 0.26);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1062,12 +919,12 @@
 
     .floating-wa:hover {
       transform: translateY(-3px) scale(1.06);
-      box-shadow: 0 14px 36px rgba(244, 245, 0, 0.65), 0 0 0 4px rgba(244, 245, 0, 0.35);
+      box-shadow: 0 14px 36px rgba(244, 245, 0, 0.62), 0 0 0 4px rgba(244, 245, 0, 0.34);
     }
 
     .floating-wa svg {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       position: relative;
       z-index: 1;
     }
@@ -1075,14 +932,14 @@
     @keyframes waPulse {
       0% {
         transform: scale(1);
-        opacity: 0.75;
+        opacity: 0.72;
       }
       70% {
-        transform: scale(1.52);
+        transform: scale(1.5);
         opacity: 0;
       }
       100% {
-        transform: scale(1.52);
+        transform: scale(1.5);
         opacity: 0;
       }
     }
@@ -1092,9 +949,9 @@
        ========================================================= */
     .js .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -1107,121 +964,108 @@
     .js .reveal-delay-2 { transition-delay: 0.16s; }
 
     /* =========================================================
-       TABLET & DESKTOP SCALING
+       TABLET & DESKTOP SCALING (max-width 1000px centered)
        ========================================================= */
-    @media (min-width: 680px) {
-      .page-wrap {
-        padding: 0 28px;
+    @media (min-width: 700px) {
+      .container {
+        padding: 0 32px;
       }
 
-      section {
-        padding: 56px 0;
-      }
-
-      .site-header {
-        padding: 24px 0 12px;
+      .navbar-inner {
+        min-height: 76px;
       }
 
       .brand-avatar {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
       }
 
-      .header-nav {
+      .nav-links {
         display: flex;
       }
 
-      .hero-section {
-        padding: 16px 0 52px;
+      .hero {
+        padding: 96px 0 92px;
       }
 
-      .hero-frame {
-        padding: 52px 44px;
+      .hero-pill {
+        margin-bottom: 28px;
       }
 
-      .hero-actions {
-        flex-direction: row;
-        align-items: center;
-        flex-wrap: wrap;
-        width: auto;
-      }
-
-      .hero-actions .wa-btn {
-        width: auto;
-        min-width: 310px;
-        padding: 14px 28px 14px 16px;
-        font-size: 1.18rem;
+      .hero-sub {
+        margin-bottom: 38px;
       }
 
       .wa-btn {
         width: auto;
-        min-width: 320px;
+        min-width: 330px;
         min-height: 66px;
-        padding: 15px 30px 15px 18px;
+        padding: 14px 30px 14px 16px;
         font-size: 1.2rem;
+      }
+
+      .section {
+        padding: 84px 0;
+      }
+
+      .section-header {
+        margin-bottom: 44px;
       }
 
       .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+        gap: 24px;
       }
 
       .service-card {
-        padding: 32px 28px;
+        padding: 34px 30px;
       }
 
       .solo-tag {
         border-radius: var(--radius-pill);
-        padding: 12px 24px;
+        padding: 13px 26px;
         font-size: 1.02rem;
       }
 
       .chips-wrap {
-        gap: 13px;
+        gap: 14px;
       }
 
       .chip {
-        padding: 12px 22px;
-        font-size: 1.02rem;
+        padding: 13px 23px;
+        font-size: 1.03rem;
       }
 
       .steps-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
+        gap: 22px;
       }
 
       .step-card {
         flex-direction: column;
         align-items: flex-start;
-        padding: 28px 24px;
-        gap: 18px;
+        padding: 30px 26px;
+        gap: 20px;
+      }
+
+      .cta-section {
+        padding: 72px 0 84px;
       }
 
       .cta-box {
-        padding: 58px 40px;
+        padding: 68px 48px;
       }
 
-      .site-footer {
+      .footer-inner {
         flex-direction: row;
         text-align: left;
       }
 
       .floating-wa {
-        right: 26px;
-        bottom: 26px;
-        width: 66px;
-        height: 66px;
-      }
-    }
-
-    @media (min-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1.25fr 0.85fr;
-        gap: 36px;
-      }
-
-      .hero-visual {
-        display: flex;
+        right: 28px;
+        bottom: 28px;
+        width: 64px;
+        height: 64px;
       }
     }
 
@@ -1244,8 +1088,7 @@
 
       .wa-btn,
       .wa-btn-arrow,
-      .ghost-btn,
-      .header-cta,
+      .nav-cta,
       .service-card,
       .chip,
       .step-card,
@@ -1266,29 +1109,27 @@
     </symbol>
   </svg>
 
-  <div class="ambient-bg" aria-hidden="true"></div>
-
-  <div class="page-wrap">
-    <!-- TOP BAR -->
-    <header class="site-header">
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
       <a href="#top" class="brand">
         <span class="brand-avatar">
-          <img src="profile-glacier.png" alt="Joh Solutions" width="48" height="48" decoding="async" />
+          <img src="profile-glacier.png" alt="Joh Solutions" width="44" height="44" decoding="async" />
         </span>
-        <span class="brand-text">
+        <span class="brand-copy">
           <span class="brand-name">Joh Solutions</span>
-          <span class="brand-sub">Websites &amp; Meta Ads</span>
+          <span class="brand-tagline">Websites &amp; Meta Ads</span>
         </span>
       </a>
 
-      <nav class="header-nav" aria-label="Primary">
-        <a href="#services">Services</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">What I Do</a>
         <a href="#who">Who It’s For</a>
         <a href="#how-it-works">How It Works</a>
       </nav>
 
       <a
-        class="header-cta"
+        class="nav-cta"
         data-whatsapp-cta
         href="#contact"
         target="_blank"
@@ -1298,110 +1139,69 @@
         <span>WhatsApp</span>
         <svg aria-hidden="true"><use href="#arrow-right" /></svg>
       </a>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <!-- 1. HERO -->
-      <section class="hero-section" id="top">
-        <div class="hero-frame">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <div class="hero-pill hero-animate">
-                <span class="hero-pill-dot" aria-hidden="true"></span>
-                <span>Website Design + Meta Ads</span>
-              </div>
-
-              <h1 class="hero-title hero-animate hero-animate-2">
-                2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
-                <span class="highlight">website</span> ഉം
-                <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
-              </h1>
-
-              <p class="hero-sub hero-animate hero-animate-3">
-                Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
-              </p>
-
-              <div class="hero-actions hero-animate hero-animate-4">
-                <a
-                  id="hero-wa-cta"
-                  class="wa-btn"
-                  data-whatsapp-cta
-                  href="#contact"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span class="wa-btn-badge" aria-hidden="true">
-                    <svg><use href="#wa-icon" /></svg>
-                  </span>
-                  <span class="wa-btn-label">WhatsApp-ൽ contact ചെയ്യൂ</span>
-                  <svg class="wa-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
-                </a>
-
-                <a class="ghost-btn" href="#how-it-works">
-                  <span>How It Works</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Desktop Profile Emblem with Glacier Blue + Electric Lemon Aura -->
-            <div class="hero-visual hero-animate hero-animate-3">
-              <div class="hero-orb-wrap">
-                <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="glacierAura" cx="52%" cy="46%" r="54%">
-                      <stop offset="0%" stop-color="#A8D7F7" stop-opacity="0.44" />
-                      <stop offset="56%" stop-color="#A8D7F7" stop-opacity="0.1" />
-                      <stop offset="100%" stop-color="#061B3D" stop-opacity="0" />
-                    </radialGradient>
-                    <linearGradient id="navyOrb" x1="60" y1="44" x2="296" y2="312" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#A8D7F7" stop-opacity="0.28" />
-                      <stop offset="35%" stop-color="#0D2C61" stop-opacity="0.78" />
-                      <stop offset="75%" stop-color="#061B3D" stop-opacity="0.95" />
-                      <stop offset="100%" stop-color="#F4F500" stop-opacity="0.32" />
-                    </linearGradient>
-                    <linearGradient id="lemonRim" x1="88" y1="262" x2="292" y2="148" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#F4F500" stop-opacity="0.95" />
-                      <stop offset="52%" stop-color="#A8D7F7" stop-opacity="0.9" />
-                      <stop offset="100%" stop-color="#A8D7F7" stop-opacity="0.15" />
-                    </linearGradient>
-                  </defs>
-
-                  <circle cx="182" cy="176" r="154" fill="url(#glacierAura)" />
-                  <circle cx="180" cy="180" r="138" stroke="#A8D7F7" stroke-opacity="0.24" stroke-width="1.3" stroke-dasharray="5 8" />
-                  <circle cx="180" cy="180" r="118" fill="url(#navyOrb)" stroke="#A8D7F7" stroke-opacity="0.35" stroke-width="1.6" />
-                  <path d="M104 120C119 92 148 78 184 78" stroke="#A8D7F7" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round" />
-                  <path d="M92 234C134 278 230 276 272 208C282 190 287 170 286 150" stroke="url(#lemonRim)" stroke-width="5.5" stroke-linecap="round" />
-                  <circle cx="290" cy="122" r="5" fill="#F4F500" />
-                  <circle cx="72" cy="242" r="4" fill="#A8D7F7" />
-                </svg>
-
-                <div class="hero-profile-badge">
-                  <img src="profile-glacier.png" alt="Joh Solutions profile" width="148" height="148" decoding="async" />
-                </div>
-              </div>
-            </div>
-          </div>
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-pill hero-animate">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span>Website Design + Meta Ads</span>
         </div>
-      </section>
 
-      <!-- 2. WHAT I DO -->
-      <section id="services" aria-labelledby="services-heading">
-        <div class="section-head reveal">
+        <h1 class="hero-title hero-animate hero-animate-2">
+          2027 ആകാറായി, ഇനിയും നിങ്ങളുടെ business-ന്
+          <span class="highlight">website</span> ഉം
+          <span class="highlight">advertising</span>-ഉം ഇല്ലേ?
+        </h1>
+
+        <p class="hero-sub hero-animate hero-animate-3">
+          Website Design-ഉം Meta Ads-ഉം ഒരാൾ തന്നെ കൈകാര്യം ചെയ്യും.
+        </p>
+
+        <div class="hero-cta-wrap hero-animate hero-animate-4">
+          <a
+            id="hero-wa-cta"
+            class="wa-btn"
+            data-whatsapp-cta
+            href="#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="wa-btn-icon" aria-hidden="true">
+              <svg><use href="#wa-icon" /></svg>
+            </span>
+            <span class="wa-btn-text">WhatsApp-ൽ contact ചെയ്യൂ</span>
+            <svg class="wa-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHAT I DO -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
           <span class="section-eyebrow">Services</span>
           <h2 class="section-title" id="services-heading">What I Do</h2>
         </div>
 
         <div class="services-grid">
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="3" />
-                <line x1="3" y1="9" x2="21" y2="9" />
-                <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-                <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-                <line x1="7" y1="13.5" x2="13" y2="13.5" />
-                <line x1="7" y1="16.5" x2="17" y2="16.5" />
-              </svg>
+            <div class="service-card-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                  <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                  <line x1="7" y1="13.5" x2="13" y2="13.5" />
+                  <line x1="7" y1="16.5" x2="17" y2="16.5" />
+                </svg>
+              </div>
+              <span class="service-index" aria-hidden="true">01</span>
             </div>
             <h3 class="service-title">Website Design</h3>
             <p class="service-desc">
@@ -1410,12 +1210,15 @@
           </article>
 
           <article class="service-card service-card--ads reveal reveal-delay-1">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8a4 4 0 0 1 0 8" />
-                <path d="M21 5a8 8 0 0 1 0 14" />
-                <path d="M3 10v4a1 1 0 0 0 1 1h3l5 3V6L7 9H4a1 1 0 0 0-1 1Z" />
-              </svg>
+            <div class="service-card-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8a4 4 0 0 1 0 8" />
+                  <path d="M21 5a8 8 0 0 1 0 14" />
+                  <path d="M3 10v4a1 1 0 0 0 1 1h3l5 3V6L7 9H4a1 1 0 0 0-1 1Z" />
+                </svg>
+              </div>
+              <span class="service-index" aria-hidden="true">02</span>
             </div>
             <h3 class="service-title">Meta Ads</h3>
             <p class="service-desc">
@@ -1432,11 +1235,13 @@
             <span>രണ്ടും ഒരാൾ തന്നെ - വേറെ ആളുകളെ ഏൽപ്പിക്കേണ്ട.</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. WHO IT'S FOR -->
-      <section id="who" aria-labelledby="who-heading">
-        <div class="section-head reveal">
+    <!-- 3. WHO IT'S FOR -->
+    <section class="section" id="who" aria-labelledby="who-heading">
+      <div class="container">
+        <div class="section-header reveal">
           <span class="section-eyebrow">Kerala Businesses</span>
           <h2 class="section-title" id="who-heading">Who It’s For</h2>
         </div>
@@ -1496,11 +1301,13 @@
 
           <span class="chip chip--more" role="listitem">+ കൂടുതൽ</span>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 4. HOW IT WORKS -->
-      <section id="how-it-works" aria-labelledby="how-heading">
-        <div class="section-head reveal">
+    <!-- 4. HOW IT WORKS -->
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header reveal">
           <span class="section-eyebrow">Simple Process</span>
           <h2 class="section-title" id="how-heading">How It Works</h2>
         </div>
@@ -1521,15 +1328,13 @@
             <p class="step-text">Website-ഉം ads-ഉം തുടങ്ങാം</p>
           </li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5. FINAL CTA -->
-      <section class="final-cta-section" id="contact" aria-labelledby="cta-heading">
+    <!-- 5. FINAL CTA -->
+    <section class="cta-section" id="contact" aria-labelledby="cta-heading">
+      <div class="container">
         <div class="cta-box reveal">
-          <div class="cta-avatar">
-            <img src="profile-glacier.png" alt="Joh Solutions" width="76" height="76" loading="lazy" decoding="async" />
-          </div>
-
           <h2 class="cta-heading" id="cta-heading">
             താൽപ്പര്യമുണ്ടെങ്കിൽ ഇപ്പോൾ തന്നെ contact ചെയ്യൂ
           </h2>
@@ -1541,24 +1346,33 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="wa-btn-badge" aria-hidden="true">
+            <span class="wa-btn-icon" aria-hidden="true">
               <svg><use href="#wa-icon" /></svg>
             </span>
-            <span class="wa-btn-label">WhatsApp-ൽ contact ചെയ്യൂ</span>
+            <span class="wa-btn-text">WhatsApp-ൽ contact ചെയ്യൂ</span>
             <svg class="wa-btn-arrow" aria-hidden="true"><use href="#arrow-right" /></svg>
           </a>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <p>&copy; 2027 Joh Solutions</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-avatar">
+          <img src="profile-glacier.png" alt="Joh Solutions" width="30" height="30" loading="lazy" decoding="async" />
+        </span>
+        <span>&copy; 2027 Joh Solutions</span>
+      </div>
       <a class="footer-link" href="#privacy">Privacy Policy</a>
-    </footer>
+    </div>
+  </footer>
 
-    <!-- SHORT PLACEHOLDER PRIVACY POLICY -->
-    <section class="privacy-section" id="privacy" aria-labelledby="privacy-heading">
+  <!-- SHORT PLACEHOLDER PRIVACY POLICY -->
+  <section class="privacy-section" id="privacy" aria-labelledby="privacy-heading">
+    <div class="container">
       <div class="privacy-card">
         <h2 id="privacy-heading">Privacy Policy (Placeholder)</h2>
         <p>
@@ -1569,8 +1383,8 @@
           If Meta Pixel is enabled on this site, Meta may collect anonymous browsing and button-click events to measure ad performance in accordance with Meta’s privacy policy. You can contact Joh Solutions on WhatsApp anytime to request deletion of your inquiry details.
         </p>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <!-- FLOATING WHATSAPP BUTTON (visible on scroll) -->
   <a
