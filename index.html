@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#081326" />
+  <meta name="theme-color" content="#060A12" />
 
   <!-- =========================================================
        QUICK SETUP:
@@ -84,19 +84,16 @@
 
   <style>
     :root {
-      --bg-navy: #081326;
-      --surface-modal: #0E1D38;
-      --accent: #25D366;
-      --accent-hover: #20BF5B;
-      --accent-active: #1BAA50;
-      --accent-border: #48E080;
-      --btn-ink: #041F10;
-
-      --text-white: #FFFFFF;
-      --text-muted: #A9B6D0;
-      --text-footer: #8B9BB9;
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --divider: rgba(255, 255, 255, 0.09);
+      --bg: #060A12;              /* page background */
+      --bg-glow: #12306B;         /* one soft radial glow behind the headline, 40% opacity, max 500px wide */
+      --surface: #0F172A;         /* pill, cards, logo frame background */
+      --border: #26334F;          /* thin 1px borders and dividers */
+      --text: #FFFFFF;            /* headline and main text */
+      --text-muted: #A9B6D0;      /* sub-line, tagline, footer */
+      --accent: #4F7CFF;          /* highlighted words, pill dot, links */
+      --cta: #25D366;             /* main button */
+      --cta-hover: #1EBE5A;       /* button pressed/hover */
+      --cta-text: #05200F;        /* dark green text on the button for strong contrast */
     }
 
     *,
@@ -109,7 +106,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-navy);
+      background-color: var(--bg);
       -webkit-text-size-adjust: 100%;
     }
 
@@ -118,17 +115,26 @@
       min-height: 100svh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-weight: 400;
-      color: var(--text-white);
-      background-color: var(--bg-navy);
-      background-image: radial-gradient(
-        480px 300px at 50% 36%,
-        rgba(59, 130, 246, 0.14) 0%,
-        rgba(8, 19, 38, 0) 72%
-      );
-      background-repeat: no-repeat;
+      color: var(--text);
+      background-color: var(--bg);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      width: min(500px, 100vw);
+      height: 360px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, var(--bg-glow) 0%, transparent 100%);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
     }
 
     h1, h2, p {
@@ -152,6 +158,8 @@
 
     /* Single centered column — max-width 440px, 24px side padding, 100svh */
     .page {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
@@ -178,8 +186,8 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background-color: #F4FAFF;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       overflow: hidden;
       flex-shrink: 0;
       margin-bottom: 24px;
@@ -199,9 +207,9 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 9999px;
-      background-color: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 13px;
       font-weight: 600;
       line-height: 1.25;
@@ -226,7 +234,7 @@
       letter-spacing: -0.025em;
       text-wrap: balance;
       text-align: center;
-      color: var(--text-white);
+      color: var(--text);
       margin-bottom: 16px;
     }
 
@@ -234,7 +242,7 @@
       color: var(--accent);
     }
 
-    /* 4. Sub-line: 16px, weight 400, line-height 1.5, #A9B6D0, max-width 340px */
+    /* 4. Sub-line: 16px, weight 400, line-height 1.5, muted, max-width 340px */
     .subline {
       max-width: 340px;
       font-size: 16px;
@@ -244,15 +252,15 @@
       margin-bottom: 32px;
     }
 
-    /* 5. Main Button: full width, 56px, 14px radius, solid WhatsApp green, no arrow/glow/pulse */
+    /* 5. Main Button: full width, 56px, 14px radius, solid CTA fill, no arrow/glow/pulse */
     .cta-btn {
       width: 100%;
       height: 56px;
       padding: 0 20px;
       border-radius: 14px;
-      background-color: var(--accent);
-      border: 1px solid var(--accent-border);
-      color: var(--btn-ink);
+      background-color: var(--cta);
+      border: none;
+      color: var(--cta-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -262,7 +270,7 @@
       line-height: 1;
       letter-spacing: -0.01em;
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
       transition: background-color 0.15s ease, transform 0.12s ease;
       cursor: pointer;
       margin-bottom: 16px;
@@ -270,11 +278,11 @@
     }
 
     .cta-btn:hover {
-      background-color: var(--accent-hover);
+      background-color: var(--cta-hover);
     }
 
     .cta-btn:active {
-      background-color: var(--accent-active);
+      background-color: var(--cta-hover);
       transform: translateY(1px);
     }
 
@@ -299,13 +307,13 @@
     .tagline svg {
       width: 15px;
       height: 15px;
-      color: var(--accent);
+      color: var(--cta);
       flex-shrink: 0;
     }
 
     /* 7. Footer: pinned bottom, 1px divider, 13px muted, underline on hover only, 12px disclaimer, 24px padding */
     .footer {
-      border-top: 1px solid var(--divider);
+      border-top: 1px solid var(--border);
       padding: 24px 0 calc(24px + env(safe-area-inset-bottom, 0px));
       text-align: center;
       display: flex;
@@ -323,14 +331,14 @@
       font-size: 13px;
       font-weight: 400;
       line-height: 1.4;
-      color: var(--text-footer);
+      color: var(--text-muted);
     }
 
     .footer-link {
       background: none;
       border: none;
       padding: 0;
-      color: var(--text-muted);
+      color: var(--accent);
       font-size: 13px;
       font-weight: 400;
       line-height: 1.4;
@@ -339,7 +347,6 @@
     }
 
     .footer-link:hover {
-      color: var(--text-white);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -348,7 +355,7 @@
       font-size: 12px;
       font-weight: 400;
       line-height: 1.45;
-      color: var(--text-footer);
+      color: var(--text-muted);
     }
 
     /* Privacy Policy Modal */
@@ -356,7 +363,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(4, 10, 22, 0.76);
+      background-color: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: flex;
@@ -378,12 +385,12 @@
     .modal-card {
       width: 100%;
       max-width: 392px;
-      background-color: var(--surface-modal);
-      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
       text-align: left;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
     }
 
     .modal-head {
@@ -397,15 +404,15 @@
     .modal-title {
       font-size: 16px;
       font-weight: 600;
-      color: var(--text-white);
+      color: var(--text);
     }
 
     .modal-close {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
@@ -414,8 +421,8 @@
     }
 
     .modal-close:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-white);
+      color: var(--text);
+      border-color: var(--accent);
     }
 
     .modal-body {
