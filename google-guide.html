@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Gemini Free Video Editing Guide — Joh Solutions</title>
+<meta name="description" content="A Joh Solutions guide in English and Malayalam: edit animated videos free with Google Gemini and Antigravity in 4 steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--ink:#241A33;--muted:#6B5F7A;--card:#FFFFFF;--purple:#6D28D9;--purple-dark:#4C1D95;--orange:#F97316;--orange-dark:#EA580C;--line:#EFE3D3;--chip:#F3E8FF;--code:#241A33;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.65 'Inter','Noto Sans Malayalam',system-ui,sans-serif;background:radial-gradient(560px 380px at 110% -60px,rgba(249,115,22,.20),transparent 65%),radial-gradient(620px 420px at -120px 240px,rgba(109,40,217,.16),transparent 65%),var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:680px;margin:0 auto;padding:0 16px 40px}
+header{padding:22px 4px 6px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;border-radius:11px;flex:0 0 auto;background:linear-gradient(135deg,var(--purple),var(--orange));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 8px 20px rgba(109,40,217,.28)}
+.brand-name{font-weight:800;letter-spacing:.06em;font-size:19px;line-height:1.15}
+.brand-sub{color:var(--muted);font-size:13.5px;line-height:1.3}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;padding:14px 0 10px;background:linear-gradient(var(--bg) 82%,transparent)}
+nav button{flex:1;font:700 16px 'Inter','Noto Sans Malayalam',sans-serif;padding:12px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple-dark);cursor:pointer}
+nav button[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(109,40,217,.30)}
+.hero{border-radius:22px;padding:26px 22px;color:#fff;overflow:hidden;background:radial-gradient(340px 220px at 108% -40px,rgba(249,115,22,.85),transparent 68%),linear-gradient(140deg,#3B1470 0%,var(--purple) 55%,#7C3AED 100%);box-shadow:0 18px 40px rgba(76,29,149,.30)}
+.hero .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:31px;line-height:1.22;margin:14px 0 8px;font-weight:800}
+.hero h1 .free{color:#FDBA74}
+.hero p{margin:0;color:#EDE9FE}
+.hero .meta{margin-top:16px;font-size:13px;color:#DDD6FE}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 8px;margin-top:18px;box-shadow:0 10px 28px rgba(36,26,51,.06)}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.step-num{width:38px;height:38px;border-radius:50%;flex:0 0 auto;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));box-shadow:0 8px 18px rgba(249,115,22,.35)}
+.step-head h2{margin:0;font-size:20px;line-height:1.3}
+.card p{margin:8px 0 12px}
+.card ul,.card ol{margin:6px 0 14px;padding-left:22px}
+.card li{margin:5px 0}
+.card li::marker{color:var(--orange-dark);font-weight:700}
+.folder{background:#FFFBF4;border:1px dashed #F2C894;border-radius:14px;padding:12px 16px;margin:10px 0 16px;font-size:15px}
+.folder b{color:var(--purple-dark)}
+.folder ul{margin:6px 0 2px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.tool{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FFFCF7}
+.tool b{display:block;font-size:15.5px}
+.tool span{color:var(--muted);font-size:13.5px}
+.prompt{background:var(--code);color:#FDE68A;border-radius:14px;padding:14px 16px;margin:10px 0 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.btn{display:block;text-align:center;text-decoration:none;cursor:pointer;font:700 17px 'Inter','Noto Sans Malayalam',sans-serif;padding:15px 18px;border-radius:999px;border:0;width:100%}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:#fff;box-shadow:0 12px 26px rgba(249,115,22,.38);margin:18px 0 6px}
+.btn-copy{background:var(--chip);color:var(--purple-dark);border:2px solid #DDD6FE;margin:0 0 16px}
+.btn-copy.copied{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+.note{background:linear-gradient(135deg,#F5F0FF,#FFF3E4);border:1px solid #E9DFFC;border-radius:18px;padding:18px 20px;margin-top:18px}
+.note h2{margin:0 0 6px;font-size:18px}
+.note p{margin:0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.7}
+footer .brandline{font-weight:700;color:var(--ink);letter-spacing:.05em}
+[hidden]{display:none!important}
+@media (max-width:420px){.hero h1{font-size:27px}.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="mark" aria-hidden="true">J</div><div><div class="brand-name">JOH SOLUTIONS</div><div class="brand-sub">Google Gemini · Free Video Editing Guide</div></div></div></header>
+<nav aria-label="Language">
+<button id="b-en" type="button" onclick="setLang('en')" aria-pressed="true">English</button>
+<button id="b-ml" type="button" onclick="setLang('ml')" aria-pressed="false">മലയാളം</button>
+</nav>
+
+<section id="en" lang="en">
+<div class="hero"><span class="kicker">4 Steps · Laptop / PC</span>
+<h1>Edit videos <span class="free">FREE</span> with Google Gemini</h1>
+<p>Make animated videos without spending a single rupee — in just 4 steps, using Google Antigravity on your laptop.</p>
+<div class="meta">Full free guide · Joh Solutions</div></div>
+<a class="btn btn-primary" href="https://antigravity.google/download" target="_blank" rel="noopener">⬇ Download Google Antigravity</a>
+
+<div class="card"><div class="step-head"><div class="step-num">1</div><h2>Open Antigravity &amp; create your folder</h2></div>
+<p>Open <b>Google Antigravity</b> on your laptop. Create a folder named <b>Reel Studio</b>, and inside it keep these 3 sub-folders:</p>
+<div class="folder"><b>📁 Reel Studio</b><ul><li>Raw Videos</li><li>Style Reference</li><li>Export</li></ul></div>
+<p>Then drag the Reel Studio folder into Antigravity.</p></div>
+
+<div class="card"><div class="step-head"><div class="step-num">2</div><h2>Install the 4 free tools</h2></div>
+<div class="tools">
+<div class="tool"><b>HyperFrames</b><span>for animations</span></div>
+<div class="tool"><b>FFmpeg</b><span>for cuts</span></div>
+<div class="tool"><b>Whisper</b><span>for captions</span></div>
+<div class="tool"><b>Edge TTS</b><span>for voice over</span></div>
+</div>
+<p>Type this prompt in Antigravity and approve the commands — everything installs automatically:</p>
+<div class="prompt">Set up my video engine with these 4 tools</div>
+<button class="btn btn-copy" type="button" onclick="copyPrompt(this)">📋 Copy the setup prompt</button></div>
+
+<div class="card"><div class="step-head"><div class="step-num">3</div><h2>Add your own style</h2></div>
+<p>Your own style matters — otherwise your reels will look like everyone else's.</p>
+<ol><li>Put <b>2–3 viral reels</b> into the <b>Style Reference</b> folder.</li>
+<li>Antigravity analyses their transitions, animations and sound, and writes a <b>style sheet</b>.</li>
+<li>Save that style sheet as a <b>rule</b> — then every reel comes out in your style.</li></ol></div>
+
+<div class="card"><div class="step-head"><div class="step-num">4</div><h2>One prompt, and your reel is ready</h2></div>
+<ol><li>Send your <b>audio or topic</b> with a single prompt.</li>
+<li>Watch the <b>live preview</b>.</li>
+<li>Tweak the fonts and sound effects.</li>
+<li>Press <b>Render</b> — boom, your reel is ready!</li></ol>
+<p>No timeline. No manual editing.</p></div>
+
+<div class="note"><h2>📱 Next video: Antigravity on mobile</h2>
+<p>Want to know how to use Antigravity free on your mobile? Follow the page now — the next video is about that.</p></div>
+<footer><div class="brandline">JOH SOLUTIONS</div>Follow for more free AI tools &amp; offers.</footer>
+</section>
+
+<section id="ml" lang="ml" hidden>
+<div class="hero"><span class="kicker">4 Steps · Laptop / PC</span>
+<h1>Google Gemini ഉപയോഗിച്ച് <span class="free">ഫ്രീ</span> ആയി വീഡിയോ എഡിറ്റ് ചെയ്യാം</h1>
+<p>ഒരു രൂപ പോലും ചെലവാക്കാതെ animated videos ഉണ്ടാക്കാം — അതും വെറും 4 steps-ൽ, laptop-ൽ Google Antigravity ഉപയോഗിച്ച്.</p>
+<div class="meta">Full free guide · Joh Solutions</div></div>
+<a class="btn btn-primary" href="https://antigravity.google/download" target="_blank" rel="noopener">⬇ Google Antigravity Download ചെയ്യൂ</a>
+
+<div class="card"><div class="step-head"><div class="step-num">1</div><h2>Antigravity തുറന്ന് folder ഉണ്ടാക്കുക</h2></div>
+<p>Laptop-ൽ <b>Google Antigravity</b> തുറക്കുക. <b>Reel Studio</b> എന്ന പേരിൽ ഒരു folder ഉണ്ടാക്കി, അതിൽ ഈ 3 sub folders വെക്കുക:</p>
+<div class="folder"><b>📁 Reel Studio</b><ul><li>Raw Videos</li><li>Style Reference</li><li>Export</li></ul></div>
+<p>എന്നിട്ട് ആ folder Antigravity-യിലേക്ക് drag ചെയ്യുക.</p></div>
+
+<div class="card"><div class="step-head"><div class="step-num">2</div><h2>4 free tools install ചെയ്യുക</h2></div>
+<div class="tools">
+<div class="tool"><b>HyperFrames</b><span>animations-ന്</span></div>
+<div class="tool"><b>FFmpeg</b><span>cuts-ന്</span></div>
+<div class="tool"><b>Whisper</b><span>captions-ന്</span></div>
+<div class="tool"><b>Edge TTS</b><span>voice over-ന്</span></div>
+</div>
+<p>Antigravity-യിൽ ഈ prompt എഴുതി commands approve ചെയ്താൽ മതി — എല്ലാം automatic ആയി install ആകും:</p>
+<div class="prompt">Set up my video engine with these 4 tools</div>
+<button class="btn btn-copy" type="button" onclick="copyPrompt(this)">📋 Setup prompt copy ചെയ്യൂ</button></div>
+
+<div class="card"><div class="step-head"><div class="step-num">3</div><h2>നിങ്ങളുടെ സ്വന്തം style</h2></div>
+<p>സ്വന്തം style ഇല്ലെങ്കിൽ നിങ്ങളുടെ reels-ഉം എല്ലാവരുടേതും പോലെ തോന്നും.</p>
+<ol><li><b>Style Reference</b> folder-ൽ <b>2–3 viral reels</b> ഇടുക.</li>
+<li>അത് transitions, animations, sound എന്നിവ analyze ചെയ്ത് <b>style sheet</b> എഴുതും.</li>
+<li>അത് <b>rule</b> ആയി save ചെയ്താൽ ഓരോ reel-ഉം നിങ്ങളുടെ style-ൽ വരും.</li></ol></div>
+
+<div class="card"><div class="step-head"><div class="step-num">4</div><h2>ഒരൊറ്റ prompt — reel ready</h2></div>
+<ol><li>ഒരൊറ്റ prompt-ന്റെ കൂടെ നിങ്ങളുടെ <b>audio അല്ലെങ്കിൽ topic</b> അയക്കുക.</li>
+<li><b>Live preview</b> കാണുക.</li>
+<li>Fonts-ഉം sound effects-ഉം tweak ചെയ്യുക.</li>
+<li><b>Render</b> അമർത്തുക — booom, reel ready!</li></ol>
+<p>Timeline ഇല്ല. Manual editing ഇല്ല.</p></div>
+
+<div class="note"><h2>📱 അടുത്ത video: Antigravity mobile-ൽ</h2>
+<p>Antigravity mobile-ൽ ഫ്രീ ആയി എങ്ങനെ ഉപയോഗിക്കാം എന്ന് അറിയണോ? ഇപ്പോൾ തന്നെ follow ചെയ്യുക — അടുത്ത video അതിനെക്കുറിച്ചാണ്.</p></div>
+<footer><div class="brandline">JOH SOLUTIONS</div>കൂടുതൽ free AI tools-ഉം offers-ഉം അറിയാൻ follow ചെയ്യൂ.</footer>
+</section>
+</main>
+<script>
+var PROMPT_TEXT='Set up my video engine with these 4 tools';
+function setLang(l){['en','ml'].forEach(function(k){document.getElementById(k).hidden=(k!==l);document.getElementById('b-'+k).setAttribute('aria-pressed',String(k===l));});document.documentElement.lang=l;window.scrollTo(0,0);}
+function copyPrompt(btn){var done=function(){var old=btn.textContent;btn.textContent='✅ Copied!';btn.classList.add('copied');setTimeout(function(){btn.textContent=old;btn.classList.remove('copied');},2000);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PROMPT_TEXT).then(done).catch(function(){fallbackCopy();done();});}else{fallbackCopy();done();}}
+function fallbackCopy(){var ta=document.createElement('textarea');ta.value=PROMPT_TEXT;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
+setLang(location.hash==='#ml'?'ml':'en');
+window.addEventListener('hashchange',function(){setLang(location.hash==='#ml'?'ml':'en');});
+</script>
+</body>
+</html>
