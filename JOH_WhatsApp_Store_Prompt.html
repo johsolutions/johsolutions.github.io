@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Store AI Prompt | JOH Solutions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#faf9f7;color:#17181c;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Malayalam",sans-serif;line-height:1.65;padding:32px 16px 110px}
+main{max-width:780px;margin:auto}
+.k{font-size:12px;font-weight:700;letter-spacing:5px;color:#c4472b}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:10px 0 12px;letter-spacing:-1px}
+p{color:#5c5953}
+ol{list-style:none;counter-reset:s;margin:28px 0}
+li{counter-increment:s;display:flex;gap:14px;background:#fff;border:1px solid #ece9e3;border-radius:14px;padding:14px 16px;margin-top:10px}
+li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#17181c;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.box{background:#fff;border:1px solid #ece9e3;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(40,30,20,.08)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ece9e3;font-weight:700}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:40px;background:#c4472b;color:#fff;padding:10px 22px}
+button:focus-visible{outline:3px solid #17181c;outline-offset:2px}
+pre{padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.7 ui-monospace,Consolas,monospace}
+pre b{color:#c4472b}
+.fab{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:15px 34px;box-shadow:0 10px 30px rgba(196,71,43,.4);white-space:nowrap}
+footer{text-align:center;margin-top:34px;font-size:13px;color:#8a857d}
+</style></head><body><main>
+<div class="k">JOH SOLUTIONS</div>
+<h1>Single Product WhatsApp Store<br>AI Prompt</h1>
+<p>നിങ്ങളുടെ Clothing Brand-ന് സ്വന്തമായി ഒരു Landing Page ഉണ്ടാക്കാനുള്ള prompt.</p>
+<ol>
+<li><div>താഴെയുള്ള <strong>Copy Prompt</strong> button click ചെയ്യുക.</div></li>
+<li><div>Computer-ൽ ഒരു പുതിയ empty folder, AI coding tool-ൽ (ഉദാ: Antigravity) open ചെയ്ത് prompt paste ചെയ്യുക.</div></li>
+<li><div>AI ചോദിക്കുമ്പോൾ Brand Name, WhatsApp Number തുടങ്ങിയ details കൊടുക്കുക.</div></li>
+</ol>
+<div class="box"><div class="bar"><span>Prompt</span><button class="c">Copy Prompt</button></div><pre>Set up my own Single-Product WhatsApp E-Commerce Store + Hidden Admin Dashboard from the GitHub template below, customize it for my brand, verify it locally, push my finished store to my own GitHub repository, and guide me to host it live online following the exact steps below.
+
+<b>### MY CONFIGURATION (Edit now or leave as ASK_ME and ask me cleanly)</b>
+- Template GitHub Repo URL: https://github.com/johsolutions/ecommerce_demo.git
+- Store Brand Name: ASK_ME
+- Store Tagline: ASK_ME (or keep default)
+- Seller WhatsApp Number (country code + digits only, no +, e.g. 919876543210): ASK_ME
+- Store UPI ID (optional): ASK_ME
+- Hidden Admin URL Path: /admin (or change to a secret path like /manage-store-88)
+- My New GitHub Repo URL (where MY store will be pushed in Step 5): ASK_ME
+- Hosting Preference: Render Free (or Railway / VPS / Skip for now)
+
+---
+
+<b>### STEP 1 — Clone the Template &amp; Detach Git History</b>
+1. Clone Template GitHub Repo URL into my current workspace root (if the folder is empty, clone directly into .; otherwise clone and move files cleanly to the workspace root).
+2. Immediately delete the template&#x27;s .git directory (Remove-Item -Recurse -Force .git on Windows PowerShell or rm -rf .git on macOS/Linux) so my store is completely detached from the template author&#x27;s repository and starts fresh as my own project.
+
+---
+
+<b>### STEP 2 — Generate My Own Unique Private .env Credentials</b>
+MANDATORY SECURITY RULE:
+- Create a brand-new .env file specifically for me (NEVER reuse any default or shared Admin ID/Password).
+- Auto-generate:
+  - PORT=3000
+  - ADMIN_ID=admin_&lt;6-random-alphanumeric-chars&gt;
+  - ADMIN_PASSWORD=&lt;strong-unique-random-password&gt;
+  - ADMIN_PATH=&lt;configured Hidden Admin URL Path&gt;
+  - SESSION_SECRET=&lt;64-char-random-hex-string&gt;
+- Verify .env, data/orders.json, data/store.json, and *.mp4 are present in .gitignore so secrets and customer orders are NEVER committed to GitHub.
+
+---
+
+<b>### STEP 3 — Customize Store Details (Keep Storefront 100% Login-Free)</b>
+1. If Store Brand Name, Seller WhatsApp Number, or Store UPI ID is ASK_ME, ask me in one concise message for those details (also let me know I can skip and keep the demo defaults for now, since everything can be changed anytime inside the Hidden Admin Panel).
+2. Once confirmed, update my Brand Name, Tagline, WhatsApp Number, and UPI ID inside storage.js (getDefaultStoreData()) and the initial fallback text in public/index.html (and delete any stale data/store.json if needed so it regenerates cleanly with my details).
+3. If ADMIN_PATH was customized to something other than /admin, also update the ADMIN_PATH value in render.yaml so Blueprint deployment matches automatically.
+4. STRICT RULE: Never add any login button, admin link, or admin hint anywhere on the public storefront (/).
+
+---
+
+<b>### STEP 4 — Run &amp; Verify Locally (Zero Dependencies)</b>
+1. Start the server using node server.js (no npm install needed).
+2. Verify:
+   - GET / loads the storefront cleanly with my Brand Name and zero admin/login UI.
+   - GET /health returns 200 {&quot;ok&quot;:true}.
+   - GET /api/store returns my store &amp; demo product JSON without leaking admin credentials.
+   - My Hidden Admin URL (http://localhost:3000&lt;ADMIN_PATH&gt;) loads and successfully authenticates with my newly generated unique ADMIN_ID and ADMIN_PASSWORD.
+3. Show ONLY to me a clear summary with:
+   - Storefront URL (http://localhost:3000/)
+   - Private Hidden Admin URL (http://localhost:3000&lt;ADMIN_PATH&gt;)
+   - My Unique ADMIN_ID and ADMIN_PASSWORD
+   - A reminder that I can upload my own product photos, change price/sizes/stock, and track orders directly inside the Hidden Admin Panel.
+
+---
+
+<b>### STEP 5 — Initialize Git &amp; Push to MY Own GitHub Repository</b>
+1. Run git init and rename the default branch to main (git branch -M main).
+2. Run git status and explicitly verify that .env, data/orders.json, and data/store.json are ignored and NOT staged.
+3. Stage all safe project files (including render.yaml) and commit:
+   - git add .
+   - git commit -m &quot;Initial commit: My Single-Product WhatsApp Store&quot;
+4. If My New GitHub Repo URL is ASK_ME, pause and give me 2-line instructions to create a new empty repository on GitHub (without README or .gitignore) and paste its HTTPS URL here.
+5. As soon as I provide my GitHub repository URL, run:
+   - git remote add origin &lt;MY_NEW_GITHUB_REPO_URL&gt;
+   - git push -u origin main
+6. Confirm the push succeeded and share my live GitHub repository link.
+
+---
+
+<b>### STEP 6 — Host Live Online with HTTPS (Free on Render or Always-On on Railway)</b>
+After Step 5 succeeds, walk me through hosting my newly pushed GitHub repository live:
+
+1. Print a ready-to-copy Environment Variables card containing my private ADMIN_ID, ADMIN_PASSWORD, ADMIN_PATH, and SESSION_SECRET from my local .env.
+2. Primary Path — Free Live Hosting on Render (No Credit Card Required):
+   - Give me exact numbered click-by-click instructions:
+     1. Open https://dashboard.render.com and sign in with GitHub.
+     2. Click New + → Blueprint and select my new GitHub repository (render.yaml is already configured with runtime: node, plan: free, startCommand: node server.js, healthCheckPath: /health, and auto-generated SESSION_SECRET).
+        *(Or click New + → Web Service → select repo → Runtime: Node, Build Command: empty, Start Command: node server.js, Instance Type: Free, Health Check Path: /health.)*
+     3. Paste my ADMIN_ID, ADMIN_PASSWORD, and ADMIN_PATH (plus SESSION_SECRET if using Web Service) into Render&#x27;s Environment Variables screen.
+     4. Click Apply / Deploy and wait ~30 seconds for my live HTTPS URL (https://&lt;my-store&gt;.onrender.com).
+   - Clearly note the Render Free Tier tip: Render Free sleeps after 15 min idle (~30s wake-up) and resets live disk edits on restart, so permanent product/photo changes should be committed &amp; pushed to GitHub (auto-redeploys cleanly).
+3. Optional Always-On Upgrade (Railway / VPS):
+   - Mention that if I want zero sleep + persistent live Admin Panel edits &amp; orders 24/7, I can deploy the exact same GitHub repo on Railway (attaching a persistent volume for /app/data and /app/public/uploads) or any Node.js VPS with the same 4 environment variables.
+4. Live Smoke Test (Optional):
+   - Invite me to paste my live https://... URL once deployed so you can verify GET /, GET /health, and confirm the live storefront is up and login-free!</pre></div>
+<footer>Payment Gateway ഉള്ള Complete E-commerce Website വേണമെങ്കിൽ ഞങ്ങളുടെ Team-നെ Contact ചെയ്യൂ.</footer>
+</main>
+<button class="c fab">Copy Prompt</button>
+<textarea id="raw" hidden>Set up my own Single-Product WhatsApp E-Commerce Store + Hidden Admin Dashboard from the GitHub template below, customize it for my brand, verify it locally, push my finished store to my own GitHub repository, and guide me to host it live online following the exact steps below.
+
+### MY CONFIGURATION (Edit now or leave as ASK_ME and ask me cleanly)
+- Template GitHub Repo URL: https://github.com/johsolutions/ecommerce_demo.git
+- Store Brand Name: ASK_ME
+- Store Tagline: ASK_ME (or keep default)
+- Seller WhatsApp Number (country code + digits only, no +, e.g. 919876543210): ASK_ME
+- Store UPI ID (optional): ASK_ME
+- Hidden Admin URL Path: /admin (or change to a secret path like /manage-store-88)
+- My New GitHub Repo URL (where MY store will be pushed in Step 5): ASK_ME
+- Hosting Preference: Render Free (or Railway / VPS / Skip for now)
+
+---
+
+### STEP 1 — Clone the Template &amp; Detach Git History
+1. Clone Template GitHub Repo URL into my current workspace root (if the folder is empty, clone directly into .; otherwise clone and move files cleanly to the workspace root).
+2. Immediately delete the template&#x27;s .git directory (Remove-Item -Recurse -Force .git on Windows PowerShell or rm -rf .git on macOS/Linux) so my store is completely detached from the template author&#x27;s repository and starts fresh as my own project.
+
+---
+
+### STEP 2 — Generate My Own Unique Private .env Credentials
+MANDATORY SECURITY RULE:
+- Create a brand-new .env file specifically for me (NEVER reuse any default or shared Admin ID/Password).
+- Auto-generate:
+  - PORT=3000
+  - ADMIN_ID=admin_&lt;6-random-alphanumeric-chars&gt;
+  - ADMIN_PASSWORD=&lt;strong-unique-random-password&gt;
+  - ADMIN_PATH=&lt;configured Hidden Admin URL Path&gt;
+  - SESSION_SECRET=&lt;64-char-random-hex-string&gt;
+- Verify .env, data/orders.json, data/store.json, and *.mp4 are present in .gitignore so secrets and customer orders are NEVER committed to GitHub.
+
+---
+
+### STEP 3 — Customize Store Details (Keep Storefront 100% Login-Free)
+1. If Store Brand Name, Seller WhatsApp Number, or Store UPI ID is ASK_ME, ask me in one concise message for those details (also let me know I can skip and keep the demo defaults for now, since everything can be changed anytime inside the Hidden Admin Panel).
+2. Once confirmed, update my Brand Name, Tagline, WhatsApp Number, and UPI ID inside storage.js (getDefaultStoreData()) and the initial fallback text in public/index.html (and delete any stale data/store.json if needed so it regenerates cleanly with my details).
+3. If ADMIN_PATH was customized to something other than /admin, also update the ADMIN_PATH value in render.yaml so Blueprint deployment matches automatically.
+4. STRICT RULE: Never add any login button, admin link, or admin hint anywhere on the public storefront (/).
+
+---
+
+### STEP 4 — Run &amp; Verify Locally (Zero Dependencies)
+1. Start the server using node server.js (no npm install needed).
+2. Verify:
+   - GET / loads the storefront cleanly with my Brand Name and zero admin/login UI.
+   - GET /health returns 200 {&quot;ok&quot;:true}.
+   - GET /api/store returns my store &amp; demo product JSON without leaking admin credentials.
+   - My Hidden Admin URL (http://localhost:3000&lt;ADMIN_PATH&gt;) loads and successfully authenticates with my newly generated unique ADMIN_ID and ADMIN_PASSWORD.
+3. Show ONLY to me a clear summary with:
+   - Storefront URL (http://localhost:3000/)
+   - Private Hidden Admin URL (http://localhost:3000&lt;ADMIN_PATH&gt;)
+   - My Unique ADMIN_ID and ADMIN_PASSWORD
+   - A reminder that I can upload my own product photos, change price/sizes/stock, and track orders directly inside the Hidden Admin Panel.
+
+---
+
+### STEP 5 — Initialize Git &amp; Push to MY Own GitHub Repository
+1. Run git init and rename the default branch to main (git branch -M main).
+2. Run git status and explicitly verify that .env, data/orders.json, and data/store.json are ignored and NOT staged.
+3. Stage all safe project files (including render.yaml) and commit:
+   - git add .
+   - git commit -m &quot;Initial commit: My Single-Product WhatsApp Store&quot;
+4. If My New GitHub Repo URL is ASK_ME, pause and give me 2-line instructions to create a new empty repository on GitHub (without README or .gitignore) and paste its HTTPS URL here.
+5. As soon as I provide my GitHub repository URL, run:
+   - git remote add origin &lt;MY_NEW_GITHUB_REPO_URL&gt;
+   - git push -u origin main
+6. Confirm the push succeeded and share my live GitHub repository link.
+
+---
+
+### STEP 6 — Host Live Online with HTTPS (Free on Render or Always-On on Railway)
+After Step 5 succeeds, walk me through hosting my newly pushed GitHub repository live:
+
+1. Print a ready-to-copy Environment Variables card containing my private ADMIN_ID, ADMIN_PASSWORD, ADMIN_PATH, and SESSION_SECRET from my local .env.
+2. Primary Path — Free Live Hosting on Render (No Credit Card Required):
+   - Give me exact numbered click-by-click instructions:
+     1. Open https://dashboard.render.com and sign in with GitHub.
+     2. Click New + → Blueprint and select my new GitHub repository (render.yaml is already configured with runtime: node, plan: free, startCommand: node server.js, healthCheckPath: /health, and auto-generated SESSION_SECRET).
+        *(Or click New + → Web Service → select repo → Runtime: Node, Build Command: empty, Start Command: node server.js, Instance Type: Free, Health Check Path: /health.)*
+     3. Paste my ADMIN_ID, ADMIN_PASSWORD, and ADMIN_PATH (plus SESSION_SECRET if using Web Service) into Render&#x27;s Environment Variables screen.
+     4. Click Apply / Deploy and wait ~30 seconds for my live HTTPS URL (https://&lt;my-store&gt;.onrender.com).
+   - Clearly note the Render Free Tier tip: Render Free sleeps after 15 min idle (~30s wake-up) and resets live disk edits on restart, so permanent product/photo changes should be committed &amp; pushed to GitHub (auto-redeploys cleanly).
+3. Optional Always-On Upgrade (Railway / VPS):
+   - Mention that if I want zero sleep + persistent live Admin Panel edits &amp; orders 24/7, I can deploy the exact same GitHub repo on Railway (attaching a persistent volume for /app/data and /app/public/uploads) or any Node.js VPS with the same 4 environment variables.
+4. Live Smoke Test (Optional):
+   - Invite me to paste my live https://... URL once deployed so you can verify GET /, GET /health, and confirm the live storefront is up and login-free!</textarea>
+<script>
+const text=document.getElementById('raw').value;
+function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity=0;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+document.querySelectorAll('.c').forEach(b=>b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=fallback()}
+b.textContent=ok?'Copied ✓':'Text select ചെയ്ത് copy ചെയ്യൂ';setTimeout(()=>b.textContent='Copy Prompt',2000)});
+</script></body></html>
