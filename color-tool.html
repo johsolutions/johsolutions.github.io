@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>JOH Color Tool</title>
+<meta name="claude:search" content="A website color palette picker for small businesses, in Malayalam and English. Choose your job, try 60-30-10 palettes and contrast colors on a live website preview, check readability, and copy an AI prompt.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;800&display=swap">
+<style>
+/* layout: controls left, live site right; on phones the site sticks on top while you pick colours */
+:root{--bg:#f2f3f7;--panel:#fff;--fg:#14161f;--mut:#596073;--line:#d9dce5;--on:#14161f;--ontx:#fff;--ok:#12724a;--bad:#b4232f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f16;--panel:#171a24;--fg:#eef0f6;--mut:#a2a9bb;--line:#2b3040;--on:#eef0f6;--ontx:#10121a;--ok:#4ade80;--bad:#ff7b86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f16;--panel:#171a24;--fg:#eef0f6;--mut:#a2a9bb;--line:#2b3040;--on:#eef0f6;--ontx:#10121a;--ok:#4ade80;--bad:#ff7b86;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Sora,"Noto Sans Malayalam",system-ui,sans-serif;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:auto}
+header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:11px;letter-spacing:.3em;font-weight:800;color:var(--mut)}
+h1{font-size:clamp(21px,3.4vw,30px);line-height:1.3;margin:2px 0;text-wrap:balance}
+h2{font-size:15px;margin:0 0 10px}
+p{margin:0;color:var(--mut)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px}
+button[aria-pressed="true"]{background:var(--on);color:var(--ontx);border-color:var(--on)}
+:focus-visible{outline:3px solid #4f7cff;outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+input[type=text]{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-areas:"job view" "rest view";grid-template-rows:auto 1fr;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+#jobCard{grid-area:job}#rest{grid-area:rest;display:grid;gap:14px;min-width:0}
+#view{grid-area:view;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);min-width:0}
+#jobs{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;padding:3px;margin-top:8px}
+#jobs button{font-size:13px}
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pals button{padding:7px;text-align:left;font-size:12px}
+.sw{display:flex;height:34px;border-radius:7px;overflow:hidden;margin-bottom:5px;border:1px solid var(--line)}
+.sw i:nth-child(1){flex:6}.sw i:nth-child(2){flex:3}.sw i:nth-child(3){flex:1}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 110px;gap:10px;align-items:center;margin-bottom:8px}
+.row input[type=color]{width:44px;height:38px;border:0;background:none;padding:0}
+.row small{display:block;color:var(--mut);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips button{display:flex;gap:6px;align-items:center;font-size:12px;padding:5px 9px}
+.chips i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+.chk{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+#tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#tools button{font-size:12px;padding:5px 10px}
+#stage{position:relative;overflow:hidden;margin:auto;border-radius:14px;border:1px solid var(--line)}
+#site{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--m);color:var(--mt);display:flex;flex-direction:column;overflow:hidden}
+#site .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-weight:800}
+#site .nav span+span{font-weight:400;font-size:13px}
+.pill{display:inline-block;background:var(--a);color:var(--at);border-radius:30px;padding:10px 18px;font-weight:600;font-size:14px}
+#site .hero{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;padding:8px 24px 20px}
+#site h3{font-size:40px;line-height:1.12;margin:12px 0;font-weight:800}
+#site .kick{color:var(--mt);font-size:12px;border-left:0;display:inline-flex;gap:7px;align-items:center}
+#site .kick b{width:9px;height:9px;border-radius:50%;background:var(--a)}
+#site p{color:var(--mt);font-size:14px;margin-bottom:16px}
+.ghost{display:inline-block;border:1.5px solid currentColor;border-radius:30px;padding:9px 16px;font-size:14px;margin-left:8px}
+.art{background:var(--s);color:var(--st);border-radius:20px;aspect-ratio:1;display:grid;place-items:center;font-size:96px;position:relative}
+.art em{position:absolute;bottom:14px;left:14px;right:14px;height:8px;border-radius:8px;background:var(--a)}
+#site .band{background:var(--s);color:var(--st);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 24px}
+.svc{border:1px solid color-mix(in srgb,var(--st) 22%,transparent);border-radius:12px;padding:12px;font-weight:600;font-size:14px}
+.svc b{display:block;width:26px;height:6px;border-radius:6px;background:var(--a);margin-bottom:10px}
+#site.phone .hero{grid-template-columns:1fr;align-content:center;padding-inline:20px}
+#site.phone .art{aspect-ratio:2.2;font-size:64px}
+#site.phone .nav{padding-inline:20px}
+#site.phone .band{grid-template-columns:1fr;padding:14px 20px;gap:8px}
+#site.phone .svc{display:flex;gap:10px;align-items:center;padding:9px 12px}
+#site.phone .svc b{margin:0}
+.ratio{display:flex;margin-top:8px;border-radius:8px;overflow:hidden;font-size:11px;font-weight:800;border:1px solid var(--line)}
+.ratio span{padding:4px 0;text-align:center;overflow:hidden}
+textarea{width:100%;height:120px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,monospace}
+.big{width:100%;background:var(--on);color:var(--ontx);font-weight:800;padding:12px;margin-top:8px}
+@media (max-width:820px){
+.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"job" "view" "rest";grid-template-rows:none}
+#view{z-index:5;padding:8px;top:env(safe-area-inset-top,0px)}
+#jobs{flex-wrap:nowrap;overflow-x:auto}#jobs button{white-space:nowrap}
+}
+</style>
+<div class="wrap">
+<header>
+ <div><div class="tag">JOH SOLUTIONS</div><h1 data-t="title"></h1><p data-t="lead"></p></div>
+ <div class="seg" id="lang"><button data-l="ml">മലയാളം</button><button data-l="en">English</button></div>
+</header>
+<div class="grid">
+ <section class="card" id="jobCard"><h2 data-t="s1"></h2><input type="text" id="search" autocomplete="off"><div id="jobs"></div></section>
+ <section class="card" id="view">
+  <div id="tools"><div class="seg" id="device"><button data-d="phone" data-t="phone"></button><button data-d="web" data-t="web"></button></div>
+  <button id="before" aria-pressed="false" data-t="before"></button></div>
+  <div id="stage"><div id="site">
+   <div class="nav"><span id="pBrand"></span><span class="pill" id="pNav"></span></div>
+   <div class="hero"><div><span class="kick"><b></b><span id="pKick"></span></span><h3 id="pH"></h3><p id="pSub"></p><span class="pill" id="pCta"></span><span class="ghost">Our work</span></div>
+   <div class="art"><span id="pArt"></span><em></em></div></div>
+   <div class="band" id="pBand"></div>
+  </div></div>
+  <div class="ratio" id="ratio"><span style="flex:6">60%</span><span style="flex:3">30%</span><span style="flex:1">10%</span></div>
+ </section>
+ <div id="rest">
+  <section class="card"><h2 data-t="s2"></h2><div class="pals" id="pals"></div></section>
+  <section class="card"><h2 data-t="s3"></h2><div id="rows"></div>
+   <p data-t="match"></p><div class="chips" id="match"></div>
+   <div class="seg"><button id="swap" data-t="swap"></button><button id="flip" data-t="flip"></button></div></section>
+  <section class="card" id="wheelCard"><h2 data-t="wt"></h2><p data-t="wp"></p><svg id="wheel" viewBox="0 0 300 300" style="display:block;width:100%;max-width:300px;margin:8px auto"></svg>
+   <div class="seg" id="tone" style="justify-content:center"><button data-n="0">Light website</button><button data-n="1">Dark website</button></div><div id="combos"></div></section>
+  <section class="card"><h2 data-t="s4"></h2><div id="checks"></div><button class="big" id="fix" data-t="fix"></button></section>
+  <section class="card"><h2 data-t="s5"></h2><input type="text" id="biz" autocomplete="off" style="margin-bottom:8px"><textarea id="prompt" readonly></textarea><button class="big" id="copy" data-t="copy"></button></section>
+ </div>
+</div></div>
+<script>
+const JOBS=[{"id": "coffee", "e": "☕", "en": "Coffee shop", "ml": "കോഫി ഷോപ്പ്", "brand": "Bean House", "h": "Fresh coffee, slow mornings", "sub": "Small-batch roasts and a quiet corner to sit.", "cta": "Order now", "svc": ["Espresso", "Cold brew", "Bakes"], "p": [["#F7F1E8", "#3B2418", "#B4531F"], ["#FFF9F0", "#E9D8C0", "#7A3E1D"], ["#1E1410", "#EFE3D0", "#E8A154"], ["#F3EBDD", "#1F4D45", "#C2410C"]]}, {"id": "food", "e": "🍽️", "en": "Restaurant", "ml": "റെസ്റ്റോറന്റ്", "brand": "Spice Table", "h": "Home taste, served hot", "sub": "Kerala favourites cooked fresh every day.", "cta": "Book a table", "svc": ["Meals", "Biriyani", "Parcel"], "p": [["#FFF8EF", "#7A1F1F", "#C2410C"], ["#FDF6E9", "#1F4D36", "#B91C1C"], ["#17120F", "#F4E9D8", "#F59E0B"], ["#FFF4D6", "#14213D", "#D62828"]]}, {"id": "bakery", "e": "🧁", "en": "Bakery", "ml": "ബേക്കറി", "brand": "Sweet Oven", "h": "Baked this morning", "sub": "Cakes, breads and snacks made in our kitchen.", "cta": "Order a cake", "svc": ["Cakes", "Breads", "Snacks"], "p": [["#FFF5F7", "#F6D5DD", "#BE185D"], ["#FFF8E7", "#5C3A21", "#C2410C"], ["#2A1620", "#FCE7F3", "#F9A8D4"], ["#FFF7ED", "#1E3A8A", "#DB2777"]]}, {"id": "salon", "e": "💇", "en": "Salon & beauty", "ml": "സലൂൺ", "brand": "Glow Studio", "h": "Look good, feel like you", "sub": "Hair, skin and bridal care by trained stylists.", "cta": "Book a visit", "svc": ["Haircut", "Facial", "Bridal"], "p": [["#FDF7F5", "#EBD9D3", "#9D4E63"], ["#FAF7F2", "#3D2B3D", "#A0527A"], ["#161116", "#F3E8EE", "#E7B08A"], ["#FFF1F2", "#3B0764", "#E11D48"]]}, {"id": "gym", "e": "🏋️", "en": "Gym & fitness", "ml": "ജിം", "brand": "Iron Core", "h": "Stronger every week", "sub": "Coaching, weights and cardio from 5 am to 10 pm.", "cta": "Join today", "svc": ["Training", "Cardio", "Diet plan"], "p": [["#111214", "#23262B", "#C6F432"], ["#F5F5F4", "#18181B", "#DC2626"], ["#0F172A", "#E2E8F0", "#F97316"], ["#FFF200", "#111111", "#5B21B6"]]}, {"id": "clinic", "e": "🩺", "en": "Clinic & doctor", "ml": "ക്ലിനിക്ക്", "brand": "CarePoint Clinic", "h": "Care that listens", "sub": "Book a consultation without the long wait.", "cta": "Book appointment", "svc": ["Consultation", "Lab tests", "Home visit"], "p": [["#F7FBFC", "#DCEFF2", "#0E7490"], ["#FFFFFF", "#0F3D5C", "#0F766E"], ["#0C1F2B", "#E0F2F1", "#2DD4BF"], ["#F0F9FF", "#1E3A8A", "#C2410C"]]}, {"id": "edu", "e": "🎓", "en": "Education & tuition", "ml": "വിദ്യാഭ്യാസം", "brand": "BrightPath Academy", "h": "Learn it properly", "sub": "Small batches, patient teachers, regular tests.", "cta": "Enrol now", "svc": ["School tuition", "Spoken English", "Coding"], "p": [["#FBFAFF", "#E8E4FB", "#5B41C9"], ["#FFFDF5", "#1E2A5A", "#B45309"], ["#101434", "#ECEBFF", "#FBBF24"], ["#FEF9C3", "#312E81", "#DC2626"]]}, {"id": "realty", "e": "🏠", "en": "Real estate", "ml": "റിയൽ എസ്റ്റേറ്റ്", "brand": "Haven Homes", "h": "Find a home worth coming to", "sub": "Checked plots, houses and flats with clear papers.", "cta": "See listings", "svc": ["Plots", "Villas", "Rentals"], "p": [["#F8F6F1", "#1C2A44", "#8A641C"], ["#FFFFFF", "#E8EDE5", "#2F6B45"], ["#101A2B", "#EFE9DC", "#D4A84B"], ["#F4F1EA", "#0B3D2E", "#B45309"]]}, {"id": "fashion", "e": "👗", "en": "Fashion & boutique", "ml": "ഫാഷൻ ബോട്ടീക്ക്", "brand": "Thread & Co", "h": "Wear it your way", "sub": "New arrivals stitched for comfort and fit.", "cta": "Shop now", "svc": ["Sarees", "Kurtis", "Custom stitch"], "p": [["#FCFAF8", "#EEE6E0", "#9F1239"], ["#FFFFFF", "#111111", "#B91C1C"], ["#140F12", "#F5ECE8", "#F4A6B8"], ["#FDF2F8", "#4A044E", "#C026D3"]]}, {"id": "tech", "e": "💻", "en": "Web developer & IT", "ml": "വെബ് ഡെവലപ്പർ", "brand": "Nova Studio", "h": "Websites that bring you clients", "sub": "Fast, modern sites designed and built by a developer.", "cta": "Start a project", "svc": ["Web design", "Development", "SEO setup"], "p": [["#161B2E", "#F3F0E8", "#F25056"], ["#FAFAFF", "#E6E8F5", "#4338CA"], ["#0B1215", "#13252B", "#2DD4BF"], ["#F8FAFC", "#0F172A", "#2563EB"]]}, {"id": "photo", "e": "📷", "en": "Photographer", "ml": "ഫോട്ടോഗ്രാഫർ", "brand": "Frame Stories", "h": "Your day, kept honestly", "sub": "Wedding, event and product photography.", "cta": "Check dates", "svc": ["Weddings", "Events", "Products"], "p": [["#111111", "#1F1F1F", "#E9C46A"], ["#FAFAF9", "#E7E5E4", "#9A3412"], ["#F5F1EA", "#22333B", "#A4471F"], ["#0D0D0D", "#F5F5F5", "#FF4D4D"]]}, {"id": "finance", "e": "📊", "en": "Accountant & finance", "ml": "അക്കൗണ്ടന്റ്", "brand": "LedgerWise", "h": "Your books, sorted", "sub": "GST, income tax and accounts handled on time.", "cta": "Talk to us", "svc": ["GST filing", "Income tax", "Audit"], "p": [["#F7F9FC", "#0F2A4A", "#0F7B5F"], ["#FFFFFF", "#E6F0EC", "#166534"], ["#0A1628", "#E8EEF7", "#4ADE80"], ["#FFFBEB", "#14213D", "#B45309"]]}, {"id": "law", "e": "⚖️", "en": "Lawyer & legal", "ml": "വക്കീൽ", "brand": "Nair Legal", "h": "Clear advice, plain words", "sub": "Property, family and business matters.", "cta": "Request a call", "svc": ["Property", "Family", "Business"], "p": [["#FAF8F3", "#1B263B", "#8C6A1F"], ["#FFFFFF", "#EDE9E3", "#7F1D1D"], ["#12161F", "#ECE6D9", "#C9A14A"], ["#F5F5F0", "#14342B", "#9B2C2C"]]}, {"id": "build", "e": "👷", "en": "Construction", "ml": "കൺസ്ട്രക്ഷൻ", "brand": "SolidBase Builders", "h": "Built to last", "sub": "Homes and shops, from drawing to handover.", "cta": "Get estimate", "svc": ["New homes", "Renovation", "Interiors"], "p": [["#F6F5F2", "#2B2D31", "#B45309"], ["#FFFFFF", "#FDF0C2", "#1F2937"], ["#17191C", "#ECEAE4", "#FBBF24"], ["#FACC15", "#1C1917", "#1D4ED8"]]}, {"id": "repair", "e": "🔧", "en": "Plumber & electrician", "ml": "പ്ലംബർ / ഇലക്ട്രീഷ്യൻ", "brand": "QuickFix", "h": "Fixed the same day", "sub": "Plumbing and electrical work at your doorstep.", "cta": "Call now", "svc": ["Plumbing", "Wiring", "Motor repair"], "p": [["#F5F9FF", "#0B3A6F", "#C2410C"], ["#FFFFFF", "#E0ECFF", "#1D4ED8"], ["#0C1526", "#E6EEFC", "#FACC15"], ["#FFF7ED", "#134E4A", "#DC2626"]]}, {"id": "travel", "e": "✈️", "en": "Travel & tourism", "ml": "ട്രാവൽ & ടൂറിസം", "brand": "Green Trails", "h": "Go see the hills", "sub": "Planned trips with stays, cabs and guides.", "cta": "Plan my trip", "svc": ["Packages", "Cabs", "Houseboats"], "p": [["#F4FBF9", "#0F4C5C", "#C2410C"], ["#FFFDF7", "#CDEDE6", "#0F766E"], ["#06232B", "#E6F6F4", "#FFB454"], ["#FFF1D6", "#023047", "#C2410C"]]}, {"id": "garden", "e": "🌿", "en": "Nursery & garden", "ml": "നഴ്സറി", "brand": "Leaf & Soil", "h": "Bring some green home", "sub": "Healthy plants, pots and garden setup.", "cta": "Visit us", "svc": ["Plants", "Pots", "Landscaping"], "p": [["#F6F8F0", "#DDE8CF", "#3F6212"], ["#FBF7EF", "#1F3D2B", "#B4531F"], ["#0F1F17", "#E9F2DE", "#A3E635"], ["#FFFBEB", "#365314", "#BE185D"]]}, {"id": "auto", "e": "🚗", "en": "Car & bike service", "ml": "വാഹന സർവീസ്", "brand": "MotoCare", "h": "Ride in, drive out happy", "sub": "Service, wash and repairs with a fair bill.", "cta": "Book service", "svc": ["Service", "Water wash", "Painting"], "p": [["#F4F4F5", "#18181B", "#C81E1E"], ["#FFFFFF", "#E4E7EC", "#1D4ED8"], ["#0E0F12", "#23252B", "#FF6B1A"], ["#FFF7D6", "#111827", "#DC2626"]]}, {"id": "interior", "e": "🛋️", "en": "Interior designer", "ml": "ഇന്റീരിയർ ഡിസൈനർ", "brand": "Roomcraft", "h": "Rooms that fit your life", "sub": "Kitchens, bedrooms and full home interiors.", "cta": "Free site visit", "svc": ["Kitchen", "Wardrobes", "Full home"], "p": [["#F7F4EF", "#D9CFC1", "#8A4B2A"], ["#FAFAF7", "#3F4A3C", "#9A5B13"], ["#1C1B19", "#EDE7DD", "#D08C60"], ["#EEF2F3", "#263238", "#B23A48"]]}, {"id": "portfolio", "e": "🧑‍🎨", "en": "Freelancer portfolio", "ml": "ഫ്രീലാൻസർ", "brand": "Arjun K", "h": "I make ideas look right", "sub": "Design, video and content for small brands.", "cta": "Hire me", "svc": ["Design", "Video", "Content"], "p": [["#FFFDF8", "#EFE8DA", "#C2410C"], ["#F8F7FF", "#1E1B4B", "#7C3AED"], ["#0F0F14", "#F1F0F7", "#8B9CFF"], ["#D9F99D", "#1A2E05", "#6D28D9"]]}];
+const T={ml:{title:"നിങ്ങളുടെ ജോലിക്ക് ചേരുന്ന website colors",lead:"ജോലി തിരഞ്ഞെടുക്കൂ, color മാറ്റൂ, website ഉടൻ കാണൂ.",s1:"1. നിങ്ങളുടെ ജോലി",wt:"Colour wheel: ഏതിന്റെ കൂടെ ഏത്?",wp:"Wheel-ൽ ഇഷ്ടമുള്ള color തൊടൂ.",rec:"★ Recommended",s2:"2. Color palette തിരഞ്ഞെടുക്കൂ",s3:"3. സ്വന്തം ഇഷ്ടത്തിന് മാറ്റൂ",s4:"4. വായിക്കാൻ പറ്റുമോ?",s5:"5. AI prompt copy ചെയ്യൂ",search:"ജോലി തിരയൂ…",biz:"നിങ്ങളുടെ business പേര് (optional)",phone:"Phone",web:"Computer",before:"Before / After",match:"ഈ main color-ന് ചേരുന്ന accent colors:",swap:"Main ⇄ Second മാറ്റൂ",flip:"Light / Dark",fix:"തനിയെ ശരിയാക്കൂ",copy:"AI prompt copy ചെയ്യൂ",done:"✓ Copy ആയി",sel:"Select ആയി. Copy ചെയ്യൂ",main:"Main 60%",second:"Second 30%",accent:"Accent 10%",um:"Background",us:"Sections, shapes",ua:"Buttons, highlights",c1:"Background-ലെ text",c2:"Section-ലെ text",c3:"Button-ലെ text",c4:"Background-ൽ button തെളിയുന്നത്",good:"Good ✓",weak:"Weak ✕",pals:["Classic","Soft","Dark","Contrast"],kinds:["Opposite","Split","Triad","Neighbour"]},
+en:{title:"Website colors that suit your work",lead:"Pick your job, change the colors, see the website at once.",s1:"1. Your job",wt:"Colour wheel: what goes with what?",wp:"Tap your favourite colour on the wheel.",rec:"★ Recommended",s2:"2. Pick a color palette",s3:"3. Make it your own",s4:"4. Is it readable?",s5:"5. Copy the AI prompt",search:"Search jobs…",biz:"Your business name (optional)",phone:"Phone",web:"Computer",before:"Before / After",match:"Accent colors that go with this main color:",swap:"Swap main ⇄ second",flip:"Light / Dark",fix:"Fix it for me",copy:"Copy AI prompt",done:"✓ Copied",sel:"Selected. Copy it",main:"Main 60%",second:"Second 30%",accent:"Accent 10%",um:"Background",us:"Sections, shapes",ua:"Buttons, highlights",c1:"Text on background",c2:"Text on sections",c3:"Text on buttons",c4:"Button stands out on background",good:"Good ✓",weak:"Weak ✕",pals:["Classic","Soft","Dark","Contrast"],kinds:["Opposite","Split","Triad","Neighbour"]}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={lang:"ml",job:"coffee",i:0,c:null,dev:innerWidth<821?"phone":"web",biz:""},before=false;
+try{Object.assign(S,JSON.parse(localStorage.getItem("johColor")||"{}"))}catch(e){}
+const job=()=>JOBS.find(j=>j.id===S.job)||JOBS[0];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const[r,g,b]=rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const ink=bg=>cr(bg,"#15161C")>cr(bg,"#FFFFFF")?"#15161C":"#FFFFFF";
+function hsl(h){let[r,g,b]=rgb(h).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m,H=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));H=60*(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)}return[H,s,l]}
+function hex(H,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+H/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0")};return("#"+f(0)+f(8)+f(4)).toUpperCase()}
+/* move lightness only, keeping the hue, until the colour reads against bg */
+function readable(c,bg,min){const[H,s,l]=hsl(c),dir=ink(bg)==="#FFFFFF"?1:-1;for(let k=0;k<=1;k+=.02){const x=hex(H,s,Math.min(1,Math.max(0,l+dir*k)));if(cr(x,bg)>=min)return x}return ink(bg)}
+function setColors(c){S.c=c.map(x=>x.toUpperCase());render()}
+function render(){
+ const t=T[S.lang],j=job();if(!S.c)S.c=j.p[S.i].slice();
+ document.documentElement.lang=S.lang;
+ $$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("#search").placeholder=t.search;$("#biz").placeholder=t.biz;
+ $$("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lang));
+ $$("#device button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.dev));
+ $("#before").setAttribute("aria-pressed",before);
+ const q=$("#search").value.trim().toLowerCase();
+ $("#jobs").replaceChildren(...JOBS.filter(x=>(x.en+" "+x.ml).toLowerCase().includes(q)).map(x=>btn(x.e+" "+x[S.lang],x.id===S.job,()=>{S.job=x.id;S.i=0;S.c=null;render()})));
+ $("#pals").replaceChildren(...j.p.map((p,i)=>{const b=btn("",p.join()===S.c.join(),()=>{S.i=i;setColors(p)});b.innerHTML='<span class="sw">'+p.map(c=>`<i style="background:${c}"></i>`).join("")+"</span>"+t.pals[i];return b}));
+ const[m,s,a]=S.c;
+ const shown=before?["#14E6F0","#F0079A","#3CFF14"]:S.c,[vm,vs,va]=shown;
+ const site=$("#site");
+ const vars={m:vm,s:vs,a:va,mt:before?"#F6FF00":ink(vm),st:before?"#F6FF00":ink(vs),at:before?"#F0079A":ink(va)};
+ for(const k in vars)site.style.setProperty("--"+k,vars[k]);
+ $("#pBrand").textContent=S.biz||j.brand;$("#pNav").textContent=j.cta;$("#pKick").textContent=j.en;$("#pH").textContent=j.h;$("#pSub").textContent=j.sub;$("#pCta").textContent=j.cta+" →";$("#pArt").textContent=j.e;
+ $("#pBand").replaceChildren(...j.svc.map(v=>{const d=document.createElement("div");d.className="svc";d.innerHTML="<b></b>";d.append(v);return d}));
+ $$("#ratio span").forEach((e,i)=>{e.style.background=shown[i];e.style.color=ink(shown[i])});
+ $("#rows").replaceChildren(...["main","second","accent"].map((k,i)=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<input type="color" id="c${i}" value="${S.c[i].toLowerCase()}" aria-label="${t[k]}"><div>${t[k]}<small>${t[["um","us","ua"][i]]}</small></div><input type="text" id="h${i}" value="${S.c[i]}" maxlength="7" aria-label="${t[k]} hex">`;return d}));
+ [0,1,2].forEach(i=>{const set=v=>{const c=S.c.slice();c[i]=v;setColors(c)};
+  $("#c"+i).oninput=e=>{S.c[i]=e.target.value.toUpperCase();$("#h"+i).value=S.c[i];live()};$("#c"+i).onchange=e=>set(e.target.value);
+  $("#h"+i).onchange=e=>{let v=e.target.value.trim();if(v[0]!=="#")v="#"+v;/^#[0-9a-f]{6}$/i.test(v)?set(v):render()}});
+ const[H,sat]=hsl(m),sa=sat<.15?hsl(a)[1]:Math.max(sat,.65),base=sat<.15?hsl(a)[0]-180:H;
+ $("#match").replaceChildren(...[180,150,120,30].map((d,i)=>{const c=readable(hex((base+d+360)%360,Math.max(sa,.6),.5),m,3.2),b=btn("",c===a,()=>setColors([m,s,c]));b.innerHTML=`<i style="background:${c}"></i>${t.kinds[i]}`;return b}));
+ const checks=[[t.c1,cr(m,ink(m)),4.5],[t.c2,cr(s,ink(s)),4.5],[t.c3,cr(a,ink(a)),4.5],[t.c4,cr(a,m),3]];
+ $("#checks").innerHTML=checks.map(([n,v,min])=>`<div class="chk"><span>${n}</span><b class="${v>=min?"ok":"bad"}">${v>=min?t.good:t.weak} ${v.toFixed(1)}</b></div>`).join("");
+ $("#fix").hidden=checks.every(c=>c[1]>=c[2]);
+ writePrompt();wheel();fit();
+ try{localStorage.setItem("johColor",JSON.stringify(S))}catch(e){}
+}
+let W={h:null,dark:0};
+function wheel(){const t=T[S.lang],H=W.h??Math.round(hsl(S.c[2])[0]/30)*30%360,pt=d=>[150+115*Math.sin(d*Math.PI/180),150-115*Math.cos(d*Math.PI/180)];
+ const tri=[0,120,240].map(d=>pt(H+d).join()).join(" ");
+ $("#wheel").innerHTML=`<polygon points="${tri}" fill="${hex(H,.7,.5)}" fill-opacity=".22" stroke="currentColor" stroke-width="2"/>`+Array.from({length:12},(_,i)=>{const[x,y]=pt(i*30),on=i*30===H;return`<circle data-h="${i*30}" cx="${x}" cy="${y}" r="${on?21:17}" fill="${hex(i*30,.78,.5)}" stroke="currentColor" stroke-width="${on?4:0}" tabindex="0" role="button" aria-label="hue ${i*30}" style="cursor:pointer"/>`}).join("");
+ $$("#wheel circle").forEach(c=>{c.onclick=()=>{W.h=+c.dataset.h;wheel()};c.onkeydown=e=>{if(e.key==="Enter")c.onclick()}});
+ $$("#tone button").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.n===W.dark);b.onclick=()=>{W.dark=+b.dataset.n;wheel()}});
+ const base=hex(H,.75,.45),main=W.dark?hex(H,.18,.09):hex(H,.25,.97),neut=W.dark?hex(H,.12,.9):hex(H,.2,.15);
+ const tint=d=>W.dark?hex((H+d)%360,.3,.18):hex((H+d)%360,.45,.88);
+ const list=[[t.rec,neut,base],[t.kinds[0],tint(0),hex((H+180)%360,.75,.48)],[t.kinds[3],tint(30),hex((H+330)%360,.7,.45)],[t.kinds[2],tint(120),hex((H+240)%360,.75,.48)]];
+ $("#combos").replaceChildren(...list.map(([n,sec,ac])=>{const p=[main,sec,readable(ac,main,3.2)],b=btn("",p.join()===S.c.join(),()=>{W.h=H;setColors(p)});b.style.cssText="display:block;width:100%;margin-top:8px;text-align:left;font-size:12px";b.innerHTML='<span class="sw">'+p.map(c=>`<i style="background:${c}"></i>`).join("")+"</span>"+n;return b}))}
+function live(){const[m,s,a]=S.c,v={m,s,a,mt:ink(m),st:ink(s),at:ink(a)};before=false;for(const k in v)$("#site").style.setProperty("--"+k,v[k]);writePrompt()}
+function writePrompt(){const j=job(),[m,s,a]=S.c;$("#prompt").value=`Make a modern, mobile-friendly website for my ${j.en.toLowerCase()} business called "${S.biz||"[business name]"}".
+Use the 60-30-10 color rule:
+- 60% main color (background): ${m}, text on it ${ink(m)}
+- 30% secondary color (sections, cards, shapes): ${s}, text on it ${ink(s)}
+- 10% accent color (only buttons and highlights): ${a}, text on it ${ink(a)}
+Do not add other bright colors.
+Sections: hero with headline and a "${j.cta}" button, services (${j.svc.join(", ")}), about, contact with WhatsApp button.`}
+function btn(text,on,fn){const b=document.createElement("button");b.type="button";b.textContent=text;b.setAttribute("aria-pressed",on);b.onclick=fn;return b}
+function fit(){const phone=S.dev==="phone",w=phone?360:760,h=phone?660:540,narrow=innerWidth<821;
+ const maxH=Math.max(260,innerHeight*(narrow?.42:.78)-(narrow?0:30)),k=Math.min($("#view").clientWidth-(narrow?18:30),w*1.1,maxH*w/h)/w;
+ const site=$("#site");site.className=phone?"phone":"";Object.assign(site.style,{width:w+"px",height:h+"px",transform:`scale(${k})`});
+ Object.assign($("#stage").style,{width:w*k+2+"px",height:h*k+2+"px"})}
+$$("#lang button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;render()});
+$$("#device button").forEach(b=>b.onclick=()=>{S.dev=b.dataset.d;render()});
+$("#before").onclick=()=>{before=!before;render()};
+$("#search").oninput=render;
+$("#biz").value=S.biz;$("#biz").oninput=e=>{S.biz=e.target.value;$("#pBrand").textContent=S.biz||job().brand;writePrompt()};
+$("#swap").onclick=()=>{const[m,s,a]=S.c;setColors([s,m,readable(a,s,3)])};
+$("#flip").onclick=()=>{const dark=lum(S.c[0])<.18;const f=(c,l)=>{const[H,s]=hsl(c);return hex(H,Math.min(s,.35),l)};const m=f(S.c[0],dark?.97:.09),s=f(S.c[1],dark?.9:.17);setColors([m,s,readable(S.c[2],m,3.2)])};
+$("#fix").onclick=()=>{let[m,s,a]=S.c;const solid=c=>cr(c,ink(c))>=4.5?c:readable(c,"#FFFFFF",4.6);m=solid(m);s=solid(s);a=readable(a,m,3.2);if(cr(a,ink(a))<4.5)a=readable(a,m,4.6);setColors([m,s,a])};
+$("#copy").onclick=()=>{const done=k=>{$("#copy").textContent=T[S.lang][k];setTimeout(()=>$("#copy").textContent=T[S.lang].copy,1800)},sel=()=>{$("#prompt").select();done("sel")};
+ try{navigator.clipboard.writeText($("#prompt").value).then(()=>done("done"),sel)}catch(e){sel()}};
+addEventListener("resize",fit);
+render();
+</script>
+
+</body>
+</html>
