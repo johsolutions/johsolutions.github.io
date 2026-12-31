@@ -1,0 +1,66 @@
+<!doctype html><html lang="ml"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JOH Solutions: Gemini Reel Skill</title>
+<style>
+body{margin:0 auto;max-width:640px;padding:24px 18px 60px;font-family:system-ui,sans-serif;line-height:1.7;color:#1a1030;background:#fff}
+h1{font-family:serif;font-size:30px;line-height:1.4;margin:8px 0}b.brand{color:#d62828}
+section{border:1px solid #e8ebf4;border-radius:20px;box-shadow:0 8px 24px #1a10300f;padding:4px 20px 14px;margin:18px 0}
+button{background:#d62828;color:#fff;border:0;border-radius:40px;padding:12px 22px;font:600 16px system-ui;margin:6px 6px 0 0}
+pre{white-space:pre-wrap;background:#f5f6fb;border-radius:12px;padding:14px;font-size:13px}
+@media print{button{display:none}}
+</style>
+<b class="brand">JOH Solutions</b>
+<h1>Gemini ഉപയോഗിച്ച് ഫ്രീ ആയി Reel ഉണ്ടാക്കാം</h1>
+<section><h3>1. Skill file എടുക്കുക</h3><p>താഴെയുള്ള button അടിച്ച് <b>SKILL.md</b> download ചെയ്യുക.</p><button onclick="dl()">SKILL.md Download</button></section>
+<section><h3>2. Gemini-യിൽ upload ചെയ്യുക</h3><p>gemini.google.com തുറക്കുക → Skills → Create → Upload → SKILL.md select ചെയ്ത് Create.</p></section>
+<section><h3>3. Task Mode, script</h3><p>Task Mode തുറന്ന് <b>/joh-reel-maker</b> select ചെയ്യുക. താഴെയുള്ള message copy ചെയ്ത്, നിങ്ങളുടെ script ചേർത്ത് അയക്കുക. Voice file, logo ഉണ്ടെങ്കിൽ attach ചെയ്യുക.</p><pre id="p">/joh-reel-maker
+Brand: [നിങ്ങളുടെ brand]
+CTA word: [comment ചെയ്യേണ്ട വാക്ക്]
+Script (ഒരു വരി = ഒരു scene):
+[ഇവിടെ script paste ചെയ്യുക]</pre><button onclick="cp(this,p.textContent)">Copy message</button></section>
+<section><h3>4. Run</h3><p>കിട്ടുന്ന HTML reel Canvas-ൽ / browser-ൽ തുറന്ന് Play അടിക്കുക. MP4 കിട്ടിയില്ലെങ്കിൽ phone-ന്റെ screen recorder ഉപയോഗിച്ച് record ചെയ്യുക.</p></section>
+<section><h3>Skill file</h3><pre id="s"></pre><button onclick="cp(this,s.textContent)">Copy skill</button></section>
+<button onclick="print()">PDF ആയി save ചെയ്യുക</button>
+<script type="text/plain" id="src">---
+name: joh-reel-maker
+description: Turns a Malayalam or English voiceover script into a vertical animated Instagram Reel coded in HTML/CSS/JS. Use when the user asks for a reel or short video from a script.
+---
+
+# Reel maker
+
+## Inputs
+Script (one line = one scene), brand name, CTA word, optional voice file and logos.
+Ask once for anything missing, except the optional files.
+
+## Output
+One self-contained file, index.html, with a 9:16 stage (1080x1920) scaled to fit the screen.
+Do not use an AI video model.
+
+## Style
+- White background, dark navy text (#1a1030), red highlights (#d62828).
+- Brand name at the top of every scene.
+- Big bold serif heading, italic subheading, content on soft rounded cards.
+- Blur-in titles, springy icons, counting numbers, typing text, smooth transitions.
+- Word-by-word captions near the bottom, in the script's own words.
+- Keep text 90px from the sides, 150px from the top and 300px from the bottom.
+- Use Noto Sans Malayalam and Noto Serif Malayalam from Google Fonts.
+- Use only logos the user attaches. Otherwise use simple letter icons.
+
+## Timing
+With a voice file: add a file picker so the user can load it, and drive the animation from the audio clock. Estimate scene lengths from line length, and let the user tap "Next scene" once in a sync mode to set exact times.
+Without a voice file: give each scene about 1 second per 14 characters, minimum 1.2 seconds.
+
+## Controls
+Play, restart and a hide-controls option so the screen can be recorded cleanly.
+
+## MP4
+If you can run code and render video here, also export an MP4 (30fps) and check it.
+If you cannot, say so plainly and tell the user to screen-record the page. Never claim an MP4 exists when it does not.
+
+## Honesty
+Do not add prices, limits or feature claims that are not in the user's script.
+</script>
+<script>
+s.textContent=src.textContent;
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src.textContent],{type:'text/markdown'}));a.download='SKILL.md';a.click()}
+function cp(b,t){navigator.clipboard.writeText(t).then(()=>b.textContent='Copied ✓',()=>b.textContent='Select ചെയ്ത് copy ചെയ്യൂ')}
+</script></html>
